@@ -1,0 +1,47 @@
+{
+ "kind": "looptune",
+ "ok": true,
+ "verdict": "x0.5 of the start gains (ringing from x2.8)",
+ "onset_mult": 2.8,
+ "mult": 0.5,
+ "best": {
+  "rms": 0.03569751356729793,
+  "peak_ratio": 8.661302597468492,
+  "overshoot": 0.08411053168097402,
+  "overshoot_raw": 0.10543794828595865,
+  "rise_s": 0.009204000000238466,
+  "n_steps": 3,
+  "resp_t": "<array (962,), see the CSV>",
+  "resp_up": "<array (962,), see the CSV>",
+  "resp_down": "<array (962,), see the CSV>",
+  "n": 9609,
+  "mult": 0.5,
+  "kp_log": 0.00363776,
+  "ki_log": 2.04624,
+  "t": "<array (9609,), see the CSV>",
+  "i": "<array (9609,), see the CSV>",
+  "z": "<array (9609,), see the CSV>",
+  "t_up": 352.32170199999996,
+  "t_down": 354.41776799999997,
+  "t_ups": [
+   352.32170199999996,
+   353.15524899999997,
+   353.97337799999997
+  ],
+  "t_downs": [
+   352.75035499999996,
+   353.564053,
+   354.41776799999997
+  ],
+  "ms_model": 1.32507671213423
+ },
+ "kp_log0": 0.00727552,
+ "ki_log0": 4.09248,
+ "ratio": 2.0,
+ "setpoint_pA": 1000.0,
+ "n_steps": 3,
+ "run_all": false,
+ "when": "2026-11-25 16:19:40",
+ "kp_log": 0.00363776,
+ "ki_log": 2.04624
+}

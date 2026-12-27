@@ -1,0 +1,32 @@
+{
+ "kind": "stepcal",
+ "plot": "stepcal",
+ "analysis": {
+  "ok": true,
+  "n_rev": 14,
+  "n_fwd": 5,
+  "verdict": "step measured",
+  "step_nm": 200.0,
+  "n_linear": 5,
+  "backlash_rev_units": 8.3,
+  "step_V": 3.6483467894360233,
+  "step_se_V": 0.2918622010577112,
+  "drift_V_per_s": -0.006432413135830428,
+  "zc_start_V": 8.444547885831856,
+  "residual_V": 0.42125228423000044,
+  "kz_nm_per_V": 54.819350117458775,
+  "kz_rel_uncert": 0.07999848092917408,
+  "step_over_range": 0.18241733947180117,
+  "backlash_fwd_units": 8.268545415676094,
+  "backlash_fwd_each": [
+   8.15312326299392,
+   8.28203028239809,
+   8.287130474353187,
+   8.268545415676094,
+   8.20064268055238
+  ]
+ },
+ "text": "step 3.65 V per unit -> kz 54.8 nm/V (+-8 % statistical, assuming 200 nm per unit)   backlash reverse 8.3 units, forward 8.3 units   drift -0.39 V/min",
+ "step_nm_assumed": 200.0,
+ "end": "done"
+}

@@ -1,0 +1,20 @@
+Line #,Name,Description,Designator,Quantity,Manufacturer 1,Manufacturer Part Number 1,Manufacturer Lifecycle 1,Supplier 1,Supplier Part Number 1
+10,1.8M,"Fixed Resistor, Thin Film, 0.125W, 1.8e+06ohm, 150V, 0.1% +/-Tol, 25ppm/Cel, Surface Mount, 0805",R24,1,Susumu,RG2012P-185-B-T5,Volume Production,DigiKey,408-2026-1-ND
+5,1u,0805 1 uF 35 V ±10% Tolerance X7R Multilayer Ceramic Capacitor,"C2, C5, C15, C18, C24",5,Murata,GRM219R7YA105KA12D,Volume Production,DigiKey,490-10494-1-ND
+7,47u Polymer,"Polymer hybrid aluminum electrolytic capacitor, SMD, 47 µF, 35 V, ±20 %, EEHZC1V470P","C8, C9, C16, C19",4,Panasonic,EEH-ZC1V470P,Volume Production,,
+14,2,Res Thick Film 0805 2 Ohm 5% 0.5W(1/2W) ±100ppm/°C Molded SMD Punched Carrier T/R,"R5, R10, R21, R22",4,Panasonic,ERJP06J2R0V,Volume Production,DigiKey,10-ERJ-P06J2R0VCT-ND
+,10u,50V 10uF X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,"C22, C23, C25, C27",4,Murata,GRM21BR61H106KE43L,Volume Production,DigiKey,490-18663-1-ND
+,100nF,50V 100nF C0G ±5% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,"C6, C7, C10, C11, C12, C13, C20",7,Murata,GRM3195C1H104JA05D,Volume Production,DigiKey,490-GRM3195C1H104JA05DCT-ND
+6,0.1u,0402 0.1 uF 50 V ±10% Tolerance X7R Multilayer Ceramic Chip Capacitor,"C1, C4, C14, C17",4,Murata,GRM155R71H104KE14D,Volume Production,DigiKey,490-10700-6-ND
+3,10n,Multilayer Ceramic Capacitors MLCC Surface Mount 0402 0.01uF 50 Volts X7R 10%,"C21, C26",2,Murata,GRM155R71H103KA88D,Volume Production,DigiKey,490-4516-1-ND
+,JST SH 6 Pin,"Connector Header, Side Entry, SR Series, 6 Position, 1.00mm, 50V, Surface Mount, Tin, Natural","P?, P1",2,JST,SM06B-SRSS-TB(LF)(SN),Volume Production,,
+,JST SH 4 Pin,"Connector Header, Side Entry, SR Series, 4 Position, 1.00mm, 50V, Surface Mount, Tin, Natural",P3,1,JST,SM04B-SRSS-TB(LF)(SN),Volume Production,,
+,JST 3 Pin,"Connector Header, Side Entry, SR Series, 3 Position, 1.00mm, 50V, Surface Mount, Tin, Natural",P5,1,JST,SM03B-SRSS-TB(LF)(SN),Volume Production,,
+8,3k,"Fixed Resistor, Thin Film, 0.125W, 3000ohm, 100V, 0.1% +/-Tol, 25ppm/Cel, Surface Mount, 0603","R1, R2, R3, R4, R6, R7, R11, R12, R15, R16, R17, R18, R19, R20, R23",15,Panasonic,ERA-3VEB3001V,Unknown,DigiKey,10-ERA-3VEB3001VCT-ND
+9,220,Res Thick Film 0603 220 Ohm 0.5% 0.1W(1/10W) ±50ppm/C Pad SMD T/R Automotive,"R8, R9, R13, R14",4,Panasonic,ERJ3RBD2200V,Volume Production,DigiKey,10-ERJ-3RBD2200VCT-ND
+11,11k,"Fixed Resistor, Thin Film, 0.125W, 11000ohm, 100V, 0.1% +/-Tol, 25ppm/Cel, Surface Mount, 0603",R25,1,Panasonic,ERA-3VEB1102V,Volume Production,DigiKey,10-ERA-3VEB1102VCT-ND
+12,10k,125mW Thin Film Resistor 100V ±0.1% ±25ppm/℃ 10kΩ 0603 Chip Resistor - Surface Mount ROHS,"R26, R27",2,Panasonic,ERA-3VEB1002V,Volume Production,DigiKey,10-ERA-3VEB1002VCT-ND
+13,21k,"Fixed Resistor, Thin Film, 0.125W, 21000ohm, 100V, 0.1% +/-Tol, 25ppm/Cel, Surface Mount, 0603",R28,1,Panasonic,ERA-3VEB2102V,Volume Production,DigiKey,10-ERA-3VEB2102VCT-ND
+15,OPA4197,"Quad, 36-V, precision, rail-to-rail input output, low offset voltage op amp 14-SOIC -40 to 125",U1,1,Texas Instruments,OPA4197IDR,Volume Production,DigiKey,296-45059-1-ND
+,LTC6240,IC OPAMP GP 1 CIRCUIT 8SO General Purpose Amplifier 1 Circuit Rail-to-Rail 8-SO,U2,1,Analog Devices,LTC6240CS8#PBF,Volume Production,DigiKey,505-LTC6240CS8#PBF-ND
+17,TPS7A39,"Adjustable Positive LDO Regulator, 1.2V Min, 30V Max, 0.5V Dropout, BIPolar, PDSO10",U3,1,Texas Instruments,TPS7A3901DSCR,Volume Production,DigiKey,296-TPS7A3901DSCRCT-ND

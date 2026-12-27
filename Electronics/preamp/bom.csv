@@ -1,0 +1,11 @@
+Line #,Name,Description,Designator,Quantity,Manufacturer 1,Manufacturer Part Number 1,Manufacturer Lifecycle 1,Supplier 1,Supplier Part Number 1
+,10u,50V 10uF X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS,"C1, C8",2,Murata,GRM21BR61H106KE43L,Volume Production,DigiKey,490-18663-1-ND
+,1u,0805 1 uF 35 V ±10% Tolerance X7R Multilayer Ceramic Capacitor,"C3, C5, C10, C12",4,Murata,GRM219R7YA105KA12D,Volume Production,DigiKey,490-10494-1-ND
+,2,Res Thick Film 0805 2 Ohm 5% 0.5W(1/2W) ±100ppm/°C Molded SMD Punched Carrier T/R,"R1, R2",2,Panasonic,ERJP06J2R0V,Volume Production,DigiKey,10-ERJ-P06J2R0VCT-ND
+,LT1994,IC OPAMP DIFF 1 CIRCUIT 8MSOP Differential Amplifier 1 Circuit Rail-to-Rail 8-MSOP,U1,1,Analog Devices,LT1994CMS8#PBF,Volume Production,DigiKey,505-LT1994CMS8#PBF-ND
+,20M,Res Thick Film 1206 20MegaOhm 1% 3/10W ±100ppm/°C Molded T/R,R4,1,Vishay,CRHV1206AF20M0FKEF,Volume Production,DigiKey,3579-CRHV1206AF20M0FKEFCT-ND
+,JST 3 Pin,"Connector Header, Side Entry, SR Series, 3 Position, 1.00mm, 50V, Surface Mount, Tin, Natural","P1, P2",2,JST,SM03B-SRSS-TB(LF)(SN),Volume Production,,
+,LTC6240,IC OPAMP GP 1 CIRCUIT 8SO General Purpose Amplifier 1 Circuit Rail-to-Rail 8-SO,U2,1,Analog Devices,LTC6240CS8#PBF,Volume Production,DigiKey,505-LTC6240CS8#PBF-ND
+,0.1u,0402 0.1 uF 50 V ±10% Tolerance X7R Multilayer Ceramic Chip Capacitor,"C2, C4, C9, C11",4,Murata,GRM155R71H104KE14D,Volume Production,DigiKey,490-10700-6-ND
+,3k,"Fixed Resistor, Thin Film, 0.125W, 3000ohm, 100V, 0.1% +/-Tol, 25ppm/Cel, Surface Mount, 0603","R3, R5, R8, R9",4,Panasonic,ERA-3VEB3001V,Unknown,DigiKey,10-ERA-3VEB3001VCT-ND
+,50,"Fixed Resistor, Metal Glaze/thick Film, 0.1W, 49.9ohm, 75V, 0.5% +/-Tol, 100ppm/Cel, Surface Mount, 0603","R6, R7",2,Panasonic,ERJ3RED49R9V,Unknown,DigiKey,10-ERJ-3RED49R9VCT-ND

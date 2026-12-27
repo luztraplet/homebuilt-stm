@@ -1,0 +1,794 @@
+\documentclass[12pt,a4paper,twoside]{article}
+
+% are used to comment out text
+
+%------------------------------------------------------------------------------------------------------------
+%EDIT THESE FIELDS WITH YOUR DETAILS
+%------------------------------------------------------------------------------------------------------------
+\newcommand{\studentname}{Luzian Trapletti, Ruben Leuzinger}
+\title{Low-cost STM with atomic resolution\\[1ex]\large Semester project at ETH Zurich (D-PHYS and D-ITET)}
+\newcommand{\supervisors}{PD Dr.\ Yves Acremann and Dr.\ Adam Wang}
+\newcommand{\reportdate}{December 2026}
+%------------------------------------------------------------------------------------------------------------
+
+%------------------------------------------------------------------------------------------------------------
+%PACKAGES
+%------------------------------------------------------------------------------------------------------------
+
+\usepackage[a4paper,left=25mm,right=25mm,bottom=25mm,top=25mm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\lstset{language=Python}
+
+\usepackage{graphicx}
+\usepackage{subcaption}
+\captionsetup{labelfont=bf}   % bold "Figure N:" (and "Table N:") in every caption
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[british]{babel}
+\usepackage[square,comma,numbers,sort&compress]{natbib}
+\usepackage{csvsimple}
+\usepackage{pgfplotstable,filecontents}
+\usepackage{gensymb}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage[titles]{tocloft}   % compact table of contents
+\usepackage[hidelinks]{hyperref}   % links clickable, without coloured boxes
+\usepackage{cleveref}          % must come after hyperref
+\newcommand{\secref}[2]{\hyperref[#1]{#2}}   % clickable reference to a section, in its own words
+\usepackage{tabu}
+\usepackage{multirow}
+\usepackage{url}
+\pgfplotsset{compat=1.9}% suppress warning
+
+% figure placement: several figures may share a page, and a page of figures only has to be well filled
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+\graphicspath{{../figures/}}   % all figures live in Report/figures/
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Figure}{Figures}
+\crefname{equation}{Eq.}{Eqs.}
+
+\raggedbottom
+\widowpenalty=10000   % no single lines at the top or bottom of a page
+\clubpenalty=10000
+\begin{document}
+
+%------------------------------------------------------------------------------------------------------------
+%DO NOT EDIT THESE FIELDS
+%------------------------------------------------------------------------------------------------------------
+\setlength{\parindent}{0em}
+\setlength{\parskip}{0.5em}
+\author{\studentname\\[1.5ex]\normalsize Supervisors: \supervisors}
+\date{\reportdate}
+
+\pagestyle{fancy}
+\setlength{\headheight}{14.5pt}   % fancyhdr needs this at 12pt
+\fancyhead{}
+\fancyhead[C]{\studentname}
+\fancyfoot{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\renewcommand\refname{References}
+
+%------------------------------------------------------------------------------------------------------------
+
+\renewcommand\abstractname{Abstract}
+\maketitle
+
+\begin{abstract}
+A low-cost scanning tunneling microscope (STM) that works in air and at room temperature was designed and built from scratch, including its mechanics, electronics and software, for a total price of about 600~CHF. For the coarse approach, a stepper motor turns a fine-thread screw, which moves a metal tip towards a conducting sample through a lever. A piezo buzzer, with its electrode cut into four quadrants, provides the fine motion of the tip in all three spatial directions. A bias voltage between tip and sample drives the tunneling current, which is amplified, digitised and used by a feedback loop to control the height of the tip. The instrument is shielded from vibrations, sound and electromagnetic interference. The lateral motion of the tip was calibrated with the known atomic lattice of highly oriented pyrolytic graphite (HOPG). The atomic lattice of HOPG was resolved in three imaging modes, and larger topographic scans show terraces and atomic steps. The noise in the tunneling gap, 2 to 3.5~pm, lies far below the atomic corrugation. The instrument cost only a small fraction of the price of a commercial one. All design files, the firmware and the software are available in the project repository.
+\end{abstract}
+
+\newpage
+\setcounter{tocdepth}{2}   % sections and subsections
+\begingroup                % contents on their own page (page 2)
+  \setlength{\parskip}{0pt}
+  \setlength{\cftbeforesecskip}{8pt}
+  \tableofcontents
+\endgroup
+\newpage
+
+%------------------------------------------------------------------------------------------------------------
+%YOUR REPORT BEGINS HERE
+%------------------------------------------------------------------------------------------------------------
+
+\section{Introduction}
+\label{sec:introduction}
+
+A scanning tunneling microscope (STM) images a conducting surface with atomic resolution. A sharp metal tip is scanned over the surface at a distance of less than a nanometre, and the tiny current that flows across this gap by quantum tunneling is measured. Because this current depends exponentially on the distance, it is sensitive enough to map the surface on the atomic scale. Gerd Binnig and Heinrich Rohrer built the first STM at the IBM Zurich Research Laboratory in 1981 \cite{Binnig1982}.
+
+This sensitivity is also what makes an STM difficult to build. The current is only around one nanoampere, and it changes tenfold when the tip moves by roughly one ångström (0.1~nm), so every vibration, drift or electrical disturbance shows up directly in the measurement. The atomic corrugation, the small up and down of the electron cloud between an atom and the free space next to it, is only a few tens of picometres on graphite. Keeping the tip still and the measurement free of noise on this scale is therefore the central challenge of the build, and it shaped every part of the instrument.
+
+\subsection{Motivation and goal}
+\label{sec:introduction:motivation-and-goal}
+
+Several home-built STMs have been documented in detail online, and some of them reached atomic resolution. This instrument builds in part on their ideas. The use of a piezo buzzer as a cheap positioning system for the tip, which this instrument also relies on, is commonly credited to John Alexander \cite{Alexander}. Dan Berard \cite{Berard} and Jürgen Müller \cite{Mueller} document how their instruments are built. The instrument described here was developed as a self-initiated student project with a total budget of 1000~CHF.
+
+The goal was atomic resolution on highly oriented pyrolytic graphite (HOPG), complemented by larger-scale scans of graphite and gold surfaces. Proven ideas from the earlier builds were adopted where they fitted, while the mechanics, electronics and software were developed specifically for this instrument, within the limits of a student budget. This report describes the purpose of each part, how it was built and how well it works. For the main design decisions, it also gives the reasons and the alternatives.
+
+\subsection{How an STM works}
+\label{sec:introduction:how-an-stm-works}
+
+In an STM, the tip is brought to within roughly a nanometre of a conducting sample, and a small bias voltage (typically 50 to 500~mV) is applied between the two. Although tip and sample do not touch, electrons tunnel through the gap, and a current on the order of a nanoampere flows. A piezoelectric scanner controls the width of this gap and moves the tip over the surface line by line in X and Y to build up an image (\cref{fig:stm-principle}). The aim is a map of the sample surface that shows its height at every point, much like a hiking map. Such a map can be obtained in two ways (\cref{fig:imaging-modes}):
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.45\linewidth]{d1_stm_principle.png}
+  \caption{Principle of an STM. The piezo moves the tip in X, Y and Z, as set by the control loop. The bias voltage between sample and tip drives the tunneling current, which a transimpedance amplifier (TIA) converts into a voltage for the control loop. Inset: a large part of the current flows through the foremost atom of the tip.}
+  \label{fig:stm-principle}
+\end{figure}
+
+\newpage
+\begin{itemize}
+  \item \textbf{Constant-current mode.} A feedback loop moves the tip up and down to keep the current at a chosen value, the setpoint. This keeps the height above the sample constant. The tip then follows the surface, and its Z position at each point, Z(x, y), is the height map.
+  \item \textbf{Constant-height mode.} The Z feedback loop is switched off, so the tip moves at a fixed height and the surface shows up in the current instead. The current at each point, I(x, y), forms the image. This allows faster scans and makes the image less sensitive to low-frequency vibrations \cite{Bryant1986}, but tilt and drift are not corrected.
+\end{itemize}
+
+In practice, the two modes are not strictly separate, but the ends of a continuous range. The lattice images in this report were mostly taken in between, in a mode called \textbf{near-constant height} here. The feedback loop stays on, but its crossover frequency, the highest frequency at which it still corrects changes of the gap, is lowered: the loop still follows slow changes such as tilt and drift, while the fast atomic features move from the Z signal into the current. The atomic lattice was resolved best in this mode (see \secref{sec:results:atomic-resolution}{Results, Atomic resolution}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{d2_imaging_modes.png}
+  \caption{The two basic imaging modes. (a) Constant current: the feedback loop keeps the current constant, the tip follows the surface, and Z is the image. (b) Constant height: the tip moves at a fixed height, Z stays constant, and the current is the image.}
+  \label{fig:imaging-modes}
+\end{figure}
+
+\subsection{Tunneling theory}
+\label{sec:introduction:tunneling-theory}
+
+Classically, an electron cannot cross the gap between tip and sample. The gap acts as a potential barrier whose height above the electron's energy is roughly the work function $\Phi$ of the metal, 4 to 5~eV. Quantum mechanically, however, the electron's wave function decays into the barrier as $\exp(-\kappa d)$, with $\kappa = \sqrt{2m\Phi}/\hbar$, approximately 11~nm$^{-1}$ for $\Phi = 4.5$~eV. For a gap $d$ on the order of a nanometre, a small but measurable part of the wave still reaches the other side, which means that the electron can tunnel through the barrier. For a small bias $V$ the current is
+
+\begin{equation}
+  I \propto V\,e^{-2\kappa d}
+  \label{eq:tunneling-current}
+\end{equation}
+so it falls roughly tenfold for every ångström (0.1~nm) of gap, and a change of 1~pm already amounts to about 2~\% of the current. This is what makes picometres, and therefore atoms, measurable. The steep decay also acts on the tip itself: an atom that sits one atomic distance further back on the tip carries roughly a hundred times less current than the foremost one, so almost all of the current flows through a single atom at the apex. A tip that looks blunt under a microscope can therefore still resolve atoms.
+
+At a bias of 0.1~V and a setpoint of 1~nA, the Simmons formula \cite{Simmons1963} puts the gap at about 0.58~nm for a clean metal, if all of the current flows through a single atom (\cref{fig:simmons}). In air, a thin layer of contamination on the surface makes the current fall less steeply with the gap \cite{Kalvin2026}, as if the barrier were lower. The decay measured with this instrument corresponds to an apparent barrier of about 1.3~eV (see \secref{sec:results:tunneling-characteristics}{Results, Tunneling characteristics}).
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[c]{0.38\linewidth}
+    \includegraphics[width=\linewidth]{t1_simmons_current_vs_gap.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.57\linewidth}
+  \caption{Tunneling current against gap at a bias of 0.1~V, from the Simmons model for a clean metal with a 4.5~eV barrier and a tunneling area of one atom (radius 0.14~nm, about 0.06~nm$^2$). At the setpoint of 1~nA (dashed) the gap is about 0.58~nm.}
+  \label{fig:simmons}
+  \end{minipage}
+\end{figure}
+
+\subsection{Requirements for atomic resolution}
+\label{sec:introduction:requirements-for-atomic-resolution}
+
+\enlargethispage{\baselineskip}
+These numbers set the requirements for the instrument; all values given here are rough guidelines, not exact limits. To see the atomic corrugation of a few tens of picometres, the gap has to stay constant to a few picometres. Laterally, the graphite lattice repeats every 0.246~nm (neighbouring atoms are 0.142~nm apart), so the tip has to be positioned to a few tens of picometres to give several pixels per atom. The current has to be measured to picoamperes at setpoints of 0.1 to 10~nA. Finally, the tip has to approach the sample from about 0.2~mm away, more than $10^5$ times the final tunneling distance, and stop before it ever touches the surface. This takes coarse positioning with millimetres of travel together with fine positioning that resolves picometres. The next chapter takes these requirements in turn: the scan head, the isolation from the environment, the electronics and the software.
+
+\newpage
+\section{STM build}
+\label{sec:stm-build}
+
+\subsection{Overview of the STM}
+\label{sec:stm-build:overview-of-the-stm}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{photos/instrument_on_vibration_isolation_with_electronics_box.jpg}
+  \caption{The instrument. The scan head cage stands on the platform of the vibration isolation; on the right, the Mainboard cage.}
+  \label{fig:instrument}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{d3_system_overview.png}
+  \caption{Overview of the system: the scan head with the PreAmp and Headconnect PCBs in the scan head cage on the vibration isolation; the Mainboard, the Teensy 4.0 and the stepper driver in the Mainboard cage; battery, 12~V supply and PC outside. Colours mark the signal types: current (blue), piezo drive (orange), bias (green), supply (red), stepper (purple) and digital (grey). The dash-dotted line is the galvanic isolation between the analog side, powered by the battery, and the digital side.}
+  \label{fig:system-overview}
+\end{figure}
+
+\Cref{fig:instrument} shows the instrument and \cref{fig:system-overview} how its parts work together. They are housed in two aluminium boxes, both of which act as Faraday cages. The \textit{scan head cage} stands on the vibration isolation and holds the scan head and two small printed circuit boards (PCBs): the PreAmp PCB, which amplifies the tunneling current, and the Headconnect PCB, which drives the piezo and filters the bias voltage. The \textit{Mainboard cage} stands next to it and holds the Mainboard PCB with the converters and the power supply, the Teensy 4.0 (a microcontroller board) and the stepper driver.
+
+Inside the scan head cage, the scan head stands on small feet of Sorbothane, a soft, strongly damping polymer. Thin repair wires (34~AWG) connect it to the two PCBs. Four separate cable runs of about 30~cm link the two cages. They are made of thin 30~AWG wire with flexible silicone insulation, so that they pass on little vibration. The exception is the current signal: it uses a 32~AWG twinax cable (two inner conductors inside a common shield), which is noticeably stiffer but was chosen for its electrical properties.
+
+\subsection{Scan head: getting the tip to the sample}
+\label{sec:stm-build:scan-head-getting-the-tip-to-the-sample}
+
+The scan head carries the tip and the sample and sets the distance between them. It has to bring the tip from about 0.2~mm to within a nanometre of the surface, scan it laterally over nanometres to micrometres with picometre resolution, and at the same time hold it still to a few picometres against vibration and thermal drift.
+
+\subsubsection{Frame}
+\label{sec:stm-build:frame}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{c2_scan_head_exploded.png}
+  \caption{Exploded view of the scan head (CAD render). The stepper motor turns the rear screw through the sliding coupler. The top plate carries the piezo disc between its clamp rings, the ceramic standoff and the tip. It rests on the three ball-end screws, each of which sits in a V-groove formed by two dowel pins in the base plate. The sample sits on an FR4 insulator.}
+  \label{fig:scan-head-exploded}
+\end{figure}
+
+The frame closes the mechanical loop from the tip to the sample. Any vibration that deforms this loop changes the gap directly, so the loop has to be small and stiff, with its lowest resonance far above the ambient vibrations, which lie mostly below 100~Hz (see \secref{sec:stm-build:vibration-isolation}{Isolation from the environment, Vibration isolation}). The resonances of the head were not measured. Thermal deformation also has to move the tip as little as possible relative to the sample.
+
+The scan head consists of two CNC-milled aluminium blocks (\cref{fig:scan-head-exploded} and \cref{fig:scan-head-photo}). The base plate (60 $\times$ 73 $\times$ 10~mm) carries the sample, and the top plate (55 $\times$ 67 $\times$ 25~mm) carries the piezo scanner with the tip and the stepper motor. The top plate stands on the base plate on three fine-adjustment screws (Thorlabs, 0.2~mm pitch) with ball ends. Each ball rests in a V-groove formed by two dowel pins that lie side by side in a small slot. Together the balls and grooves form a kinematic mount. Each ball touches its groove at two points, which makes six contacts, one for each degree of freedom of the top plate, so the plate is held in a defined position without being over-constrained. With the stepper motor mounted, the scan head weighs 343~g, and optional rubber bands can add preload.
+
+\begin{figure}[htbp]
+  \centering
+  % cropped to the box: trim = left bottom right top, 0.24 bp per pixel of the 300 dpi photo
+  \includegraphics[width=0.55\linewidth,trim={100.8bp 5.52bp 100.8bp 12bp},clip]{photos/scan_head_and_boards_top_view.jpg}
+  \caption{The scan head as built, seen from above, with the lid of the scan head cage removed. The stepper motor sits at the back of the top plate. In the pocket in front of it lies the piezo disc, with its ceramic cut into four quadrants and a wire soldered onto each; the knurled knobs on either side belong to the two front adjustment screws. In front of the scan head are the Headconnect PCB (left) and the PreAmp PCB (right); the thin white wire on the right connects the tip to the PreAmp.}
+  \label{fig:scan-head-photo}
+\end{figure}
+
+All three grooves point towards the tip (\cref{fig:scan-head-top}), which makes the tip the approximate centre of thermal expansion: when the plates expand or shrink, the balls slide along their grooves, and the tip should hardly move laterally relative to the sample. For the rough approach, the two front screws are turned by hand until the tip is as close to the sample as can be judged by eye, about 0.2~mm. The rear screw is driven by the stepper motor, which covers the remaining distance. The top plate acts as a lever that rotates about the line through the two front balls. The tip sits 10~mm and the motor screw 50~mm from this axis, so a movement of the motor screw reaches the tip reduced five times (\cref{fig:scan-head-side}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.68\linewidth]{c4_scan_head_side.png}
+  \caption{Side section view of the scan head (CAD). The top plate stands on three ball-end screws, two at the front (one visible) and one at the rear, which the stepper motor turns through the sliding coupler. When the rear screw advances, the top plate tilts about the front pivot, and the tip moves a fifth as far as the screw (5:1). Red: the mechanical loop, which closes from the tip through the ceramic standoff, the piezo disc, the top plate, a front screw and the base plate to the sample.}
+  \label{fig:scan-head-side}
+\end{figure}
+
+\subsubsection{Piezo scanner}
+\label{sec:stm-build:piezo-scanner}
+
+The fine motion uses a piezo buzzer, a cheap component that makes the beeps in many electronic devices; several of the documented builds do the same. It consists of a piezoceramic disc 15~mm across, bonded to a stainless-steel plate 20~mm across. A voltage across the ceramic makes it shrink or grow in its plane while the plate does not, so the disc bends like a bimetal strip \cite{Dong2007}. The top electrode of the ceramic is cut into four quadrants with a cutter, and a wire is soldered onto each quadrant (\cref{fig:piezo-scanner}a). Conductive silver glue was tried first, but its joints proved far weaker mechanically than expected. The same voltage on all four quadrants moves the centre of the disc up or down (Z), while opposite voltages on two opposite quadrants tilt it. The tip hangs below the centre on a ceramic standoff, a tube 10~mm long and 4.5~mm across, with the apex of the tip about 13.5~mm below the disc, so a tilt moves it sideways (X or Y; \cref{fig:piezo-scanner}b). The Headconnect PCB sums the three drive signals into the four quadrant voltages Z+X, Z$-$X, Z+Y and Z$-$Y (see \secref{sec:stm-build:electronics}{Electronics}).
+
+\begin{figure}[b]
+  \centering
+  \includegraphics[width=\linewidth]{d5_piezo.png}
+  \caption{The piezo scanner. (a) The buzzer in the top plate, with the ceramic cut into four quadrants and a wire soldered onto each. (b) The two bending modes, strongly exaggerated: the same voltage on all four quadrants domes the disc and moves the tip in Z; opposite voltages on two opposite quadrants tilt the centre, and the standoff swings the tip sideways. (c) Deflection profile of the disc at 5 and 10~V from the free-edge model; the shaded area marks the extent of the ceramic. (d) Tip motion against drive voltage from the same model.}
+  \label{fig:piezo-scanner}
+\end{figure}
+
+Since such buzzers are not made for precision positioning, their datasheets say nothing about how far they move, and give neither the piezoelectric coefficient nor the elastic constants of the ceramic. In addition, the disc is clamped at its rim by two rings screwed onto the top plate, so the torque on these screws decides how firmly the rim is held and thereby also how far the disc bends per volt. Cutting the electrode into quadrants and soldering the wires onto them add further uncertainty, since the cuts are never perfectly even and the heat of the soldering iron can partly depolarise the ceramic. The motion was estimated beforehand with the analytical model of Dong et al. for a circular unimorph \cite{Dong2007}, with typical material data, a full plate radius of 10~mm and a free edge. Those boundary conditions overestimate the bending, so the resulting 109~nm/V in Z and 147~nm/V laterally are a rough upper limit (\cref{fig:piezo-scanner}c, d). Over the $\pm$10~V drive this gives at most about 2.2~\textmu{}m of travel in Z and 2.9~\textmu{}m laterally, and one step of the 16-bit digital-to-analog converter (DAC) moves the tip by at most 33~pm in Z and 45~pm laterally. The range is a compromise: a large one makes the approach safer (see \secref{sec:stm-build:approach}{Approach}), but every DAC step and all voltage noise on the drive then move the tip further, which costs precision.
+
+\subsubsection{Stepper motor, screw and lever}
+\label{sec:stm-build:stepper-motor-screw-and-lever}
+
+The coarse drive is a small NEMA 14 stepper motor (0.9\degree{} per step, 400 steps per revolution, rated 0.5 A). It turns the rear screw, a Thorlabs fine-adjustment screw with a pitch of 0.2~mm, through a 3D-printed sliding coupler, which passes on the torque but lets the screw move along its axis as it advances. Tests on the bare motor showed that without current only every second step position is stable: there the magnetic detent torque holds the rotor in place, while from the positions in between it can snap to a neighbouring one (see \secref{sec:stm-build:characterisation-of-the-coarse-step}{Characterisation of the coarse step}). Therefore the motor always moves two steps at a time (1.8\degree{}, ``DOUBLE'' mode). One such step advances the screw by 1000~nm, which the 5:1 lever of the top plate reduces to 200~nm at the tip. This step has to be shorter than the range of the piezo, because otherwise the motor could push the tip into the surface before the piezo has found it (see \secref{sec:stm-build:approach}{Approach}). The model above puts this range at 2.2~\textmu{}m at most, and even a more conservative estimate of about 1~\textmu{}m leaves a comfortable margin.
+
+Smaller steps were therefore not needed, and microstepping would even have been a disadvantage: the motor holds a microstep position only as long as current flows through its coils, which produces heat and electrical noise. Instead, the coils are switched off after every move, so that the motor produces neither while the tip scans. For the same reason it runs at the lowest current that still moves it reliably. If each move dissipates 0.5~J, an approach over 0.2~mm in DOUBLE steps, with a total of 1000 moves, puts around 0.5~kJ into the scan head. If all of this heat stayed in roughly 200~g of aluminium, the top plate would warm by at most about 2.8~K. The steel screws, roughly 12~mm long at 17 ppm/K, would then lift the top plate by more than the ceramic standoff grows, and the gap would open by up to around 320~nm. This is an upper limit, since the approach takes about an hour, during which heat also leaks into the base plate and the air. The thermal drift alone was not measured (see \secref{sec:stm-build:thermal}{Isolation from the environment, Thermal}). The electrical driver of the motor, a TMC2208, sits next to the Teensy in the Mainboard cage (see \secref{sec:stm-build:digital-connection}{Electronics, Digital connection}).
+
+\subsubsection{Characterisation of the coarse step}
+\label{sec:stm-build:characterisation-of-the-coarse-step}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{d4_approach.png}
+  \caption{The woodpecker approach. (a) The cycle run by the firmware. (b) The tip--sample gap over time (not to scale): the piezo retracts fully and extends slowly (orange); the stepper makes a coarse step (purple). Because the coarse step is shorter than the piezo range, each sweep starts above the deepest point already checked, until a current is detected and the feedback loop takes over (blue).}
+  \label{fig:approach}
+\end{figure}
+
+Before the final assembly, the motion of the stepper motor was measured on the bench with a magnetic encoder (AS5047) on the motor shaft. The aim was to find out whether the motor holds its position once the current is switched off, and how large its steps really are. These tests revealed that the bare motor reliably rests only on every second step position, which is why the DOUBLE mode described above is used. Whether this also holds in the assembled head, with the preload and the friction of the screw, could not be confirmed. Over a series of 200 moves in DOUBLE mode (\cref{fig:coarse-step}a; the first 12 moves, with one stall, left out), the mean step was equivalent to 200~nm at the tip and the largest to 212~nm. The values at the tip are only calculated from the geometry, since the encoder measures the motor shaft and not the tip.
+
+The main weakness of the coarse drive, and a flaw of the design, is the backlash: after a reversal of direction, about 8 DOUBLE steps are lost, which corresponds to roughly 1560~nm at the tip. Most of it is assumed to come from the 3D-printed sliding coupler, which has play and whose soft plastic twists and bends under the torque.
+
+\subsubsection{Approach}
+\label{sec:stm-build:approach}
+
+The approach brings the tip from about 0.2~mm, where the hand-turned front screws leave it, to within a nanometre of the sample without ever letting it touch. Neither the stepper motor nor the piezo can do this on its own. The motor covers the distance but moves blindly in steps of 200~nm, while the piezo resolves picometres but reaches only on the order of a micrometre. The two are therefore combined in a woodpecker approach that alternates between them (\cref{fig:approach}). The piezo first retracts the tip fully, and the motor makes one coarse step towards the sample. The piezo then extends slowly over its whole range while the firmware watches the current. If no current appears, the cycle repeats, and as soon as one is detected, the extension stops and the feedback loop takes over.
+
+This is safe as long as the piezo range is larger than the largest coarse step (see \secref{sec:stm-build:characterisation-of-the-coarse-step}{Characterisation of the coarse step}). To speed the approach up, the firmware can combine multiple coarse steps into one move, as long as the move stays shorter than the piezo range (see \secref{sec:results:characterisation-of-the-instrument}{Results, Coarse step, electronics and drift}). The fully retracted tip then never passes the deepest point that the previous sweep has already checked, so the surface is always found by the piezo and never hit by the motor. Because the approach runs in one direction only, the backlash of roughly 1560~nm matters little. How the firmware detects the surface is described in the software chapter (see \secref{sec:stm-build:firmware}{Software, Firmware}).
+
+\newpage
+\subsubsection{Tip and sample holders}
+\label{sec:stm-build:tip-and-sample-holders}
+
+The tip has to be easy to replace, since a tip that has crashed into the surface or oxidised must be exchanged for a new one. It is a short piece of wire pushed into a pin socket at the lower end of the ceramic standoff (\cref{fig:samples-and-tip}b); the end that sticks out is the tunneling tip. A thin wire connects it to the PreAmp, which holds it at virtual ground (see \secref{sec:stm-build:electronics}{Electronics}). The sample sits on a small piece of FR4, the glass-fibre material that circuit boards are made of. It carries no circuit and only insulates the sample from the base plate, which is tied to the analog ground (see \secref{sec:stm-build:emi-shielding}{Isolation from the environment, EMI shielding}). The copper layer on top of the piece is tinned so that it does not oxidise, and a wire soldered to it supplies the bias voltage. Each sample is glued onto a small magnetic metal holder (\cref{fig:samples-and-tip}a), and a magnet recessed below the FR4 pulls this holder onto the tinned surface. This holds the sample in place and also connects it to the bias voltage.
+
+\subsubsection{Tips and samples}
+\label{sec:stm-build:tips-and-samples}
+
+\begin{figure}[b]
+  \centering
+  \includegraphics[width=\linewidth]{photo_samples_and_tip.jpg}
+  \caption{Samples and tip. (a) The samples, each glued onto a magnetic holder; from left to right: gold-plated silicon substrate (only the narrow strip along its edge is gold), HOPG and ordinary graphite. (b) The tip seen from the side, with the scan head in its working position: the tip wire hangs from the lower end of the ceramic standoff (white) just above a sample on its holder.}
+  \label{fig:samples-and-tip}
+\end{figure}
+
+The first tips were etched electrochemically from tungsten wire. Tungsten forms a native oxide layer, which is also found on etched STM tips \cite{Ottaviano2003}. With these tips the current did not behave as expected for tunneling (see \secref{sec:results:tunneling-characteristics}{Results, Tunneling characteristics}). The tips were therefore switched to platinum-iridium (PtIr) wire, which hardly oxidises in air, and these tips, simply cut with a wire cutter, worked better. Although a cut tip looks blunt (\cref{fig:ptir-tip}b), it can still resolve atoms, since one atom is always the closest to the surface and carries most of the current (see \secref{sec:introduction:tunneling-theory}{Tunneling theory}). All images in this report were taken with such tips.
+
+Three samples were tried: ordinary graphite, a gold-plated silicon substrate and highly oriented pyrolytic graphite (HOPG). HOPG is a common test sample for STMs that work in air, because it is inert. Its layers all lie almost parallel to the surface, so peeling off the top layers with ordinary adhesive tape leaves a fresh surface with large, atomically flat areas. Ordinary graphite consists of many small crystallites with different orientations. The tape therefore does not lift off whole layers, and the surface that remains is much rougher. The gold-plated substrate was cleaned with acetone and isopropanol.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{photo_tungsten_and_ptir_tip.jpg}
+  \caption{The tips under the microscope, photographed after use, not directly after preparation: (a) etched tungsten wire, diameter about 0.18~mm; (b) PtIr wire cut with a wire cutter, diameter 0.25~mm.}
+  \label{fig:ptir-tip}
+\end{figure}
+
+\subsection{Isolation from the environment: keeping the tip still}
+\label{sec:stm-build:isolation-from-the-environment-keeping-the-tip-still}
+
+Many research STMs work in ultra-high vacuum, because most surfaces oxidise or collect molecules from the air within a short time. The vacuum also keeps sound away from the tip. A vacuum chamber with its pumps would have cost far more than the rest of the instrument. This STM therefore works in air, which limits the choice of samples. Graphite is a good choice, because its lattice can also be resolved in air \cite{Park1986}. The instrument stands in an ordinary room and is exposed to its surroundings: floor vibrations from people in the building or traffic outside, sound, changes of the room temperature, and electromagnetic pickup. Each of these moves the tip and distorts the measured current. The measures against them are described in this section.
+
+\subsubsection{Vibration isolation}
+\label{sec:stm-build:vibration-isolation}
+
+Ambient vibrations of the building reach amplitudes of nanometres to micrometres, mostly below about 100~Hz, while the tunneling gap has to stay constant to a few picometres. Two mechanical filters in series reduce this motion: a heavy mass on soft springs with a low resonance $f_0$, and a small, stiff scan head with a high resonance $f_h$. For frequencies between the two resonances, the tunneling gap sees only about $(f_0/f_h)^2$ of the ambient motion.
+
+The STM sits on a wooden platform that is suspended by three springs, each with a spring constant of about 120~N/m, from a frame (\cref{fig:vibration-isolation}). Extra weights bring the platform to about 5.5~kg. The frame is shaped like a triangular pyramid with its top cut off, about 0.8~m tall, and its tubes are filled with sand, which damps their vibrations through the friction between the grains. The scan head cage, an aluminium box with the scan head and the PreAmp and Headconnect boards, stands on the platform on Sorbothane feet, and inside the box the scan head stands on a second set of Sorbothane feet. In total about 6.4~kg hangs from the springs, of which the scan head cage with its contents is 873~g and the scan head itself 343~g. The weights lower the resonance for the given springs and make the hanging part less sensitive to forces from outside, such as the pull of a cable. The platform is isolated vertically by the springs and sideways as a pendulum. Calculated from the spring constants and the mass, the vertical resonance is at about 1.2~Hz.
+
+Near $f_0$ the springs amplify the motion instead of reducing it, so the isolation needs damping. Without it, the platform swung with a measured quality factor of about 1000. An eddy-current brake damps this motion: thin aluminium plates are bolted to the underside of the platform, and fixed magnets induce currents in them that oppose the motion. It lowered the quality factor to about 100, which is still high and far from optimal. The Sorbothane feet add further damping between the platform, the box and the scan head.
+
+Only thin, light cables cross the isolation, so that they carry little vibration onto the platform. The thick USB cable cannot cross it, which is why the microcontroller and the Mainboard sit outside the isolation (see \secref{sec:stm-build:electronics}{Electronics}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.53\linewidth]{d6_vibration_isolation.png}
+  \caption{The vibration isolation (sketch, not to scale). The platform with the scan head cage hangs from the sand-filled frame on three springs; Sorbothane feet sit between the platform, the cage and the scan head. Below the platform, a fixed magnet induces eddy currents in an aluminium plate, which damp the swinging.}
+  \label{fig:vibration-isolation}
+\end{figure}
+
+\subsubsection{EMI shielding}
+\label{sec:stm-build:emi-shielding}
+
+Two closed aluminium boxes shield the electronics from electromagnetic interference. The first is the scan head cage on the platform, which encloses the scan head together with the PreAmp and Headconnect boards, where the signals are smallest. Four cable runs pass through its wall: the twinax cable with the current signal, the piezo voltages with their supply, the bias voltage with its supply, and the stepper wires. The second box, the Mainboard cage, stands outside the vibration isolation and encloses the Mainboard and the perfboard with the microcontroller and the stepper driver.
+
+Inside the scan head cage, the cage itself, the base and top plates of the scan head and the tunneling ground meet at one single point on the Headconnect, so that no ground loop can form between them. The piezo half of the Headconnect has its own ground and is not connected there; all analog grounds join only on the Mainboard.
+
+\subsubsection{Acoustic enclosure}
+\label{sec:stm-build:acoustic-enclosure}
+
+The inner walls of the scan head cage are lined with glued-on neoprene. It damps the ringing of the box itself, and sound that enters the box dies away faster. It does not block sound completely: a hand clap or another loud noise next to the setup still shows up as a disturbance in the tunneling current.
+
+\subsubsection{Thermal}
+\label{sec:stm-build:thermal}
+
+There is no active thermal control, such as a thermoelectric cooler. The temperature changes of the room can be neglected in comparison with the heat from the stepper motor, which puts up to around 0.5~kJ into the scan head during an approach (see \secref{sec:stm-build:stepper-motor-screw-and-lever}{Stepper motor, screw and lever}). The stepper coils are switched off after every move, so the moves and the measurement are separated in time: while the tip scans, the motor produces neither electrical noise nor heat. The heat from the approach still spreads through the scan head afterwards, and the resulting thermal expansion moves the tip in all three spatial directions during a measurement. Since the V-grooves of the kinematic mount all point at the tip, the tip ideally hardly moves sideways when the plates expand (see \secref{sec:stm-build:frame}{Frame} and \cref{fig:scan-head-top}), and the lateral drift that remains is corrected in the lattice images afterwards (see \secref{sec:results:drift}{Results, Drift}). Thermal expansion is not the only cause of drift. The piezo also creeps: after a large change of its voltage it keeps moving slowly for some time. The observed drift is always the sum of the two, and they could not be measured separately. In Z it was noticeable for about half an hour after an approach, and piezo creep is suspected to be a large part of it.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[c]{0.42\linewidth}
+    \includegraphics[width=\linewidth]{c3_scan_head_top.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.53\linewidth}
+  \caption{Top view of the base plate (CAD; the parts above it are drawn transparent). The rear screw (top) and the two front screws (bottom) each rest with their ball end in a groove made of two dowel pins. The axes of the three grooves (red, dash-dotted) meet at the tip, which sits above the sample in the middle. When the plates expand or shrink with temperature, the balls slide along these axes, so ideally the point where they meet does not move: the tip sits at the thermal centre of the kinematic mount and stays above the same point of the sample.}
+  \label{fig:scan-head-top}
+  \end{minipage}
+\end{figure}
+
+\newpage
+\subsection{Electronics}
+\label{sec:stm-build:electronics}
+
+The requirements for the electronics follow from the goal of atomic resolution, and from the lessons of the documented builds, which this design tries to improve on. The starting point is the current setpoint. The target was 1~nA, which needs headroom above it and a noise floor well below it. The current chain was designed as one system in Analog Devices' Signal Chain Designer, matching gain, noise and voltage ranges so that no stage limits the others (see \secref{sec:stm-build:pre-amplifier}{PreAmp}). The final chain saturates at about 125~nA, where the signal reaches the 2.5~V limit of the chain, and has a measured noise floor of 1.75~pA rms (at 1689~S/s). This leaves more than two decades on either side of the setpoint. The bias should be freely adjustable and reversible in polarity, so it got its own DAC channel. High voltages are not needed for this, and a range of $\pm$2.5~V is enough. The piezo drive ($\pm$10~V on X, Y and Z) stays close to the proven reference designs. This small voltage range is enough because the piezo disc moves the tip by about 50~nm/V in Z, roughly ten times as far as the piezo tube introduced for STMs by Binnig and Smith (5~nm/V) \cite{Binnig1986} (see \secref{sec:stm-build:piezo-scanner}{Scan head, Piezo scanner}).
+
+The second decision was where to split the electronics (\cref{fig:system-overview}). The analog-to-digital converter (ADC) and the digital-to-analog converter (DAC) sit on the Mainboard outside the vibration isolation, next to the microcontroller (Teensy), whose USB cable is too stiff to cross it (see \secref{sec:stm-build:vibration-isolation}{Vibration isolation}). The first amplifier of the current chain and the last stage of the drive chain, the summing amplifiers with the output filter, belong as close to the tip as possible and inside the scan head cage, so that the small signals there do not pick up interference. The isolation therefore separates the PreAmp and Headconnect boards (\cref{fig:preamp-headconnect}) from the Mainboard (\cref{fig:mainboard}).
+
+\begin{figure}[b]
+  \centering
+  \includegraphics[width=\linewidth]{photo_preamp_and_headconnect.jpg}
+  \caption{The analog boards in the scan head cage. (a) Headconnect, with the summing amplifiers and the output filter of the piezo drive in the left half and the bias filter in the right half; the two halves have separate grounds. The twisted cable on the right brings the $\pm$2.5~V supply to the PreAmp. (b) PreAmp: the transimpedance amplifier sits at the top left, the line driver for the twinax cable in the centre, with its output connector on the right. The thin white wire from the tip is soldered onto the input pad at the top left. The silver-coloured ring around this pad and the trace to the amplifier is the guard ring, a plated copper track at ground potential with the solder mask left open above it. Leakage currents on the surface of the board end on this ring instead of reaching the input.}
+  \label{fig:preamp-headconnect}
+\end{figure}
+
+\subsubsection{PreAmp}
+\label{sec:stm-build:pre-amplifier}
+
+The tunneling current is converted into a voltage by a transimpedance amplifier (TIA) on the PreAmp board, built around an LTC6240 with a 20~M$\Omega$ feedback resistor (20~mV/nA). The feedback resistor sets where the usable range lies: with 20~M$\Omega$ the chain saturates at about 125~nA, and the noise floor is 1.75~pA rms. On a logarithmic scale the middle of this range is about 0.5~nA, so the setpoint of 1~nA sits close to the middle, more than two decades from either end.
+
+The LTC6240 came out of the simulations of the whole current chain as the best fit among the Analog Devices op-amps for budget, supply rails, noise and speed. Of these, speed matters least, because the ADC delivers at most about 3.3~kS/s. The reference design of the LTC6240 also shows how to lay out its input with a guard ring, which was copied here. The ring around the inverting input is tied to ground, which is the potential of the non-inverting input and therefore, through the feedback, also of the inverting input. With no voltage between the ring and the input, no leakage current can flow across the board into it.
+
+The amplifier, the ADC and every stage in between could not be chosen independently: the output range, gain and noise of each stage constrain the next, so a change at one end of the chain required the whole chain to be re-evaluated, and the design converged only after several iterations. Since the Signal Chain Designer only offers Analog Devices parts, the current chain was kept entirely within them, so that the whole chain could be simulated as one. In the simulation, the input noise is almost entirely the Johnson noise of the 20~M$\Omega$ feedback resistor, 28.7~fA/$\sqrt{\mathrm{Hz}}$, so the chain as designed is limited only by that resistor. The density measured between 10 and 300~Hz is 72.8~fA/$\sqrt{\mathrm{Hz}}$, about 2.5 times higher, and the measured 1.75~pA rms is likewise about 2.4 times the simulated 0.74~pA (0.1 to 845~Hz, 5~pF at the input). The excess must therefore come from something the simulation does not contain, such as pickup, leakage or the layout. Where exactly it comes from is still open.
+
+A 10~pF capacitor was later added across the feedback resistor as a precaution. With 20~M$\Omega$ it sets a corner at about 800~Hz, close to the Nyquist frequency of the ADC at an oversampling ratio (OSR) of 128 (845~Hz), so it removes only noise above the band the ADC uses and costs no signal. Aliasing is no concern here, because the delta-sigma ADC samples its input internally at a clock in the megahertz range and filters it digitally. The capacitor also keeps the TIA stable against the capacitance at its input, although the parasitic capacitance of the resistor alone was probably enough for that. The noise was not measured without the capacitor, so how much it helped is unknown.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{photos/mainboard_and_teensy_in_box.jpg}
+  \caption{The Mainboard (left) and the Teensy 4.0 (right) in the Mainboard cage, which stands outside the vibration isolation. The battery is plugged into the XT60 connector at the top. A small add-on board on the left edge holds the slow-start circuit, which limits the inrush current when the battery is plugged in. The Mainboard itself carries the rest of the power supply (fuse, filter, charge pump and the regulators for the $\pm$15~V and $\pm$5~V rails), the digital isolators for the two SPI buses from the Teensy, the DAC with its references and output stages, and the ADC with the receiver for the twinax cable, which arrives at the bottom left. The two cables at the bottom carry the piezo drive and the bias to the Headconnect. On the perfboard, the Teensy 4.0 is connected to the PC by the orange USB cable; below it sits the TMC2208 stepper driver, with its own 12~V supply (black cable on the right) and the motor wires leaving at the bottom.}
+  \label{fig:mainboard}
+\end{figure}
+
+\subsubsection{Current measurement (ADC)}
+\label{sec:stm-build:current-measurement-adc}
+
+On the PreAmp board, the line driver (an LT1994) turns the single-ended TIA output into two complementary signals (common mode 0~V), which travel over the twinax cable to the Mainboard. There a second LT1994 receives them and shifts the common mode to 2.5~V for the ADC. The reason is capacitive pickup: interference couples into both conductors of the cable almost equally and cancels in the receiver, while the signal, which is opposite on the two conductors, does not. Between the two cages (see \secref{sec:stm-build:emi-shielding}{EMI shielding}), this cable is the most exposed part of the current chain.
+
+In hindsight, the differential link was probably more than needed: the shield of the cable most likely does most of the work, and an ordinary coaxial cable would probably have been enough.
+
+The ADC is an LTC2440, a 24-bit delta-sigma converter with an ADR4550 5~V reference. A delta-sigma converter gives low noise and high resolution at a low price, and pays for it with speed. This was acceptable: imaging the atomic lattice does not require fast scans, so a bandwidth of more than about a kilohertz was never needed. The oversampling ratio (OSR) of the LTC2440 sets how many internal samples are combined into one reading: a higher OSR lowers the noise but also the speed. OSR 128 (1689~S/s) is the default. Since the electronics do not limit the instrument (see \secref{sec:stm-build:noise-contribution}{Electronics, Noise contribution}), the later scans also used OSR 64 (about 3.3~kS/s), tolerating a bit more ADC noise for twice the sample rate. In practice the instrument profits more from speed than from the full 24 bits, and a faster converter with digital averaging would allow faster scans at the same noise (see \secref{sec:conclusions:outlook}{Conclusions, Possible improvements}).
+
+The current offset is zeroed before every session with the tip retracted. It drifts while the electronics warm up and settles after about 20 minutes (in one session it fell from 120 to 100~pA in the first 10 minutes).
+
+\subsubsection{Piezo drive (DAC)}
+\label{sec:stm-build:piezo-drive-dac}
+
+The piezo drive is adapted from Dan Berard's STM \cite{Berard}. A quad 16-bit current-output DAC (DAC8814) with a 10~V reference (REF102) produces the X, Y and Z signals. On the Mainboard, OPA4197 op-amps convert the DAC currents into voltages and shift them into a bipolar range of $\pm$10~V. These three signals cross the vibration isolation to the Headconnect board, where a second OPA4197 sums them into the four quadrant voltages of the piezo (Z+X, Z$-$X, Z+Y, Z$-$Y). At power-up the outputs start at 0~V, because the DAC8814 resets to mid-scale, which the bipolar stage turns into 0~V.
+
+The output filter of the drive has to sit inside the scan head cage, close to the tunneling junction, so that it also removes what the cable picks up on its way. Combining it with the summing amplifiers in one stage saves components, so the summing moved to the Headconnect as well. As a side effect, only three signals cross the isolation instead of four, which also means fewer wires that couple vibrations past the suspension.
+
+16 bits are not fine enough on their own. One DAC step is 305~\textmu{}V and moves the tip by about 15~pm in Z (see \secref{sec:results:piezo-constants}{Results, Piezo constants}). This is not small against the atomic corrugation of a few tens of picometres. The analog noise on the drive nodes, 3.5 to 5~\textmu{}V rms, is far below this step. The firmware can therefore switch between neighbouring DAC codes at 20~kHz (first-order sigma-delta modulation), so that on average the output lands between two codes. In the lattice scans the target was resolved to 1/8 or 1/16 of a step, about 2 or 1~pm in Z. Only about 12 DAC updates fall into one ADC sample, so a division finer than 1/16 would bring nothing. The output filter and the piezo average the switching away. The drive passes two 530~Hz filter stages, on the Mainboard and on the Headconnect. Together they have a corner at about 340~Hz, close to the measured 316~Hz and far above the line rates used for scanning. This idea also comes from Dan Berard.
+
+\subsubsection{Bias voltage}
+\label{sec:stm-build:bias-voltage}
+
+The bias comes from the fourth channel of the DAC8814 and is scaled to $\pm$2.5~V with the REF3425 reference. On the Headconnect it passes through an RC low-pass of 0.88~Hz and an LTC6240 follower before it reaches the sample.
+
+The filter is deliberately slow, because noise on the bias reaches the measured current in two ways: directly, since the tunneling current depends on the bias, and capacitively, through the capacitance between the sample and the tip. The filter only limits how fast the bias can be changed. That matters for I-V spectroscopy, but not for imaging, where the bias is constant.
+
+\subsubsection{Power}
+\label{sec:stm-build:power}
+
+The analog electronics run from a 6S lithium battery (about 24~V, 1400 mAh), a deliberate choice for low noise. Six cells leave enough headroom for the $\pm$15~V regulators even at a low charge of 3.6~V per cell (about 22~V). A battery carries no 50~Hz hum, and the analog side is galvanically isolated from the mains-powered PC and Teensy (see \secref{sec:stm-build:digital-connection}{Digital connection}). The analog side draws about 150~mA, so one charge lasts about nine hours, a full day of measurements.
+
+The battery input has a 500~mA fuse, a CRC filter and a slow-start circuit that limits the inrush current, which would otherwise blow the fuse when the battery is plugged in. An LTC3261 charge pump then inverts the battery voltage to about $-$24~V. A TPS7A39 low-dropout regulator makes the $\pm$15~V rail from $\pm$24~V. Every other supply is fed from $\pm$15~V: a second TPS7A39 makes $\pm$5~V, and a third one on the Headconnect makes a local $\pm$2.5~V. This linear chain is not efficient: most of the roughly 3.6~W (24~V $\times$ 150~mA) ends up as heat in the regulators. The largest single part, about 1.3~W, is lost in the first TPS7A39, which drops about 9~V. The Mainboard sits in a closed aluminium box with only small cable pass-throughs and reaches roughly 40 \degree{}C, which most likely causes the warm-up drift of the current offset (see \secref{sec:stm-build:current-measurement-adc}{Current measurement}).
+
+Since every later stage is fed from the $\pm$15~V rail, switching this one rail switches the whole analog side. The Teensy does this through an optocoupler; with the rail off, the battery draw is effectively zero.
+
+\subsubsection{Digital connection}
+\label{sec:stm-build:digital-connection}
+
+A Teensy 4.0 runs the control loop and talks to the PC over USB. Its ground is the PC's ground, and through it the mains', while the analog side floats on the battery ground. Two ISO7741 digital isolators carry the two SPI buses (to the DAC and to the ADC), and an optocoupler carries the power-enable signal, so the two sides are galvanically isolated. This keeps mains hum and the ground bounce of the fast digital signals out of the analog ground. Whether this is needed for atomic resolution is unknown, but three extra parts are a small investment. The two grounds are joined only through a 10~M$\Omega$ resistor, so that static charge cannot build up on the analog side.
+
+The stepper driver (TMC2208) sits on the perfboard next to the Teensy, on the digital side, and runs from its own 12~V power brick. Both the switching supply and the current pulses of the motor are noisy, and keeping them on the digital side keeps this noise away from the analog signals.
+
+\subsubsection{Noise contribution}
+\label{sec:stm-build:noise-contribution}
+
+The electronics were characterised in their final form, with all cables, the battery supply and the closed scan head cage: first the ADC chain on its own, then the DAC chain measured through it, with the known ADC chain as the meter (\cref{fig:electronics-noise}; full results in the project repository). The measurements gave some confidence, though no proof, that the electronics would not limit the instrument later.
+
+In the STM this held up. With the tip retracted, the current noise is 1.75~pA rms, which corresponds to about 0.15~pm in Z. That is far below the atomic corrugation and far below the current noise in feedback (see \secref{sec:results:noise-and-loop-response}{Results, Noise and loop response}), so the noise of the electronics is negligible during tunneling. The electronics limit the instrument through speed and resolution instead: the ADC sample rate caps how fast a line with a given number of pixels can be scanned, and steps finer than one DAC code need the sigma-delta modulation.
+
+The electrical crosstalk between the piezo electrodes and into the tip input was also measured and is small (see \secref{sec:results:electronics}{Results, Noise, bandwidth and crosstalk of the electronics}).
+
+\subsection{Software}
+\label{sec:stm-build:software}
+
+\subsubsection{Architecture}
+\label{sec:stm-build:architecture}
+
+The software is split into two parts. The Teensy firmware does everything time-critical: the feedback loop at 20~kHz, the approach, the scan and the safety functions that protect the tip. A Python application on the PC sends commands, shows the data and saves it. A microcontroller runs these tasks with far more deterministic timing than a PC operating system. The split also protects the tip: if the PC application crashes or is closed, the Teensy keeps the loop closed and the tip from crashing. The two parts talk over USB with a plain-text serial protocol.
+
+The software was written from scratch instead of adapting an existing package, so that the controls, settings and plots are exactly the ones this instrument needs. The code was written with an AI coding assistant (Claude Code).
+
+\subsubsection{Firmware}
+\label{sec:stm-build:firmware}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{d7_control_loop.png}
+  \caption{The Z control loop. In the firmware (dashed box), the logarithm of the measured current, $\ln|I|$, is subtracted from that of the setpoint, $\ln I_\mathrm{set}$, and the PI controller turns this error into a Z voltage. The tilt feed-forward adds the expected slope of the sample, a plane $a\,x + b\,y$ fitted to the previous image. The DAC with its drive stage (16~bit, output filter with a corner at 316~Hz) applies this voltage to the piezo, which moves the tip by about 50~nm/V. The gap $d$ follows from the tip position and the height of the surface; vibration, piezo creep and thermal drift enter here as disturbances. The tunneling current, which decays exponentially with $d$, is converted into a voltage by the TIA (20~M$\Omega$, corner at 800~Hz) and digitised by the ADC (24~bit, one sample of delay, 0.6 ms), which closes the loop. Orange: piezo drive; blue: current. The Z image (constant current) is recorded from the Z voltage, the current image (near-constant height) from the measured current.}
+  \label{fig:control-loop}
+\end{figure}
+
+\textbf{Feedback loop.} The loop has to work over a wide range of setpoints, from about 0.1 to 10~nA. In a linear loop, the proportional-integral (PI) controller acts directly on the current error. Since the current depends exponentially on the gap, the same change of the gap causes a larger change of the current at a higher setpoint, so the loop gain grows in proportion to the setpoint. Gains tuned at 100~pA are therefore far too aggressive at a few nanoamperes. The logarithmic loop acts on ln(I / setpoint) instead (\cref{fig:control-loop}), which is linear in the gap. Its loop gain, and with it the crossover frequency and the stability margins, is then the same at every setpoint, so the same gains can be used for different setpoints.
+
+\textbf{Near-constant height.} The crossover frequency of the loop sets a trade-off. The loop corrects changes of the gap that are slower than the crossover, but it cannot follow faster ones. Higher gains raise the crossover, but they also amplify the noise and bring the loop closer to oscillation, since the dead time of the ADC conversion reduces the phase margin (see \secref{sec:results:noise-and-loop-response}{Results, Noise and loop response}). The standard gains, which are used for constant-current scans, were calculated with the control model and then refined by hand to be fairly aggressive, with a crossover of about 180~Hz. This gives a fast step response that keeps the tip clear of surface features in large scans, without amplifying the noise much. For the lattice images the loop was made deliberately slow: during the scan the gains are scaled down to 5~\% of these values, which moves the crossover to roughly 10~Hz. The tip passes the atoms at about 60~Hz (about six lattice periods per 0.1~s line), well above the crossover. The loop is therefore too slow for the atomic corrugation and follows only slow changes, such as drift and the tilt of the sample. The atoms then show mainly in the current and less in Z. The tip stays at an almost constant height over the surface, which is the near-constant height mode described in the \secref{sec:introduction:how-an-stm-works}{Introduction} (\cref{fig:imaging-modes}). In fast scans, however, even the tilt changes the gap so quickly that the slow loop lags behind. The tilt feed-forward compensates for this: the firmware fits a plane to the previous image and adds the expected Z along the scan. Tuning the gain scale and the feed-forward remained finicky.
+
+\textbf{Approach.} The firmware runs the approach cycle described earlier (see \secref{sec:stm-build:approach}{Scan head, Approach}). The surface counts as found only when the current stays above a threshold for a few ADC samples in a row. This is another trade-off. Since single noise peaks are ignored, the threshold can be set lower, and the surface is detected earlier. On the other hand, the tip keeps moving during these samples, so it overshoots further, especially with a fast Z ramp.
+
+\subsubsection{PC application}
+\label{sec:stm-build:pc-application}
+
+The main difficulty with an instrument like this is that its state is not directly observable: an approach that stops on a current, for example, does not by itself show whether this is a tunneling gap or an ohmic contact. Besides the control and plot windows, the PC application therefore has a set of measurement functions that show the state of the tunneling gap and of the loop:
+
+\begin{itemize}
+  \setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item \textbf{Decay test:} retracts the tip and checks whether the current falls exponentially with the gap, and as steeply as a tunneling current does.
+  \item \textbf{Setpoint-step calibration:} measures the same decay with the loop closed, which makes it less sensitive to drift.
+  \item \textbf{Step test:} the coarse drive retracts by one step, and the piezo extends until it finds the surface again. The change in Z voltage gives the coarse step as a fraction of the piezo range, and with it an estimate of the Z constant.
+  \item \textbf{Noise spectrum:} shows the current noise spectrum and how the loop shapes it.
+  \item \textbf{Approach speed test:} measures the overshoot of the approach, so that the ramp speed can be tuned.
+  \item \textbf{Loop tuning test:} records the step response of the loop, so that the gains can be tuned. The control model calculates the starting values from the measured decay constant.
+\end{itemize}
+
+Every measurement is saved with the complete settings at that moment. Results from these functions are shown in \secref{sec:results}{Results} (see \secref{sec:results:tunneling-characteristics}{Tunneling characteristics}, \secref{sec:results:piezo-constants}{Piezo constants} and \secref{sec:results:noise-and-loop-response}{Noise and loop response}).
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Tunneling characteristics}
+\label{sec:results:tunneling-characteristics}
+
+Tunneling is identified by a steep exponential decay of the current with the gap. This decay was measured in two ways: by retracting the tip and recording the current (decay test), and by stepping the setpoint and recording the change in Z (setpoint-step calibration; see \secref{sec:stm-build:pc-application}{Software, PC application}). Results were accepted only when both methods agreed. The accepted values still scatter from session to session, and too few were taken under identical conditions for a meaningful standard deviation. Instead of a mean with an uncertainty, this section therefore gives the observed range and, where a single number is needed, a representative value near its centre: 250 decades of current per volt of Z drive (decades/V) for the decay and 50~nm/V for the Z constant. The measurements shown in the figures are individual examples from these ranges.
+
+With tungsten tips the current fell by only 14 to 18~decades/V (\cref{fig:decays}a), and the decays were inconsistent from one measurement to the next. Neither ordinary graphite nor the gold-plated silicon substrate gave usable images, even after the gold was cleaned. With PtIr tips on HOPG the current fell by about 220 to 300~decades/V (\cref{fig:decays}b), more than ten times as steeply on the same hardware, and the decays were much more consistent. At the working Z constant of 50~nm/V (see \secref{sec:results:piezo-constants}{Piezo constants}), the representative 250~decades/V corresponds to one decade of current per about 200~pm of gap and an apparent barrier of about 1.3~eV. No reliable current-voltage (I-V) curve was obtained because slight piezo creep changed the current much more than the bias voltage did.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{tunneling_vs_contact_1026_1118.png}
+  \caption{Current against Z retraction, as the tip is retracted (blue) and returned (orange), with an exponential fit to each pass. (a) Tungsten tip on gold, setpoint 1~nA, digitised from a saved plot. The current levels off at an offset of 18~pA because it was not zeroed beforehand, not because of a residual ohmic contact. (b) PtIr tip on HOPG, setpoint 0.5~nA. Note the different Z scales: 300~mV in (a), 20~mV in (b).}
+  \label{fig:decays}
+\end{figure}
+
+\subsection{From the first scan to the lattice}
+\label{sec:results:from-the-first-scan-to-the-lattice}
+
+The first image feature that could be trusted was a single atomic step across the whole image, identical in the forward and backward passes and in neighbouring lines (\cref{fig:first-images}a). Reducing the field from there to about a tenth revealed the first periodic pattern, in the current (\cref{fig:first-images}b).
+
+Improving the lattice images meant working at three limits of the hardware at once. In a small field with many pixels, the step from one pixel to the next shrinks towards one DAC step (305~\textmu{}V, about 24~pm laterally at 78~nm/V), which called for sigma-delta modulation (see \secref{sec:stm-build:piezo-drive-dac}{Electronics, Piezo drive}). A short line time with many pixels approaches the sample rate of the ADC, until only one or two readings are left per pixel. And for the atoms to show in the current, the crossover of the loop has to stay below the frequency at which the atomic rows pass under the tip (see \secref{sec:stm-build:firmware}{Software, Firmware}). The scan behind \cref{fig:lattice-scales}c, for example, covers 20~mV (about 1.6~nm) with 64 $\times$ 64 pixels at 0.1~s per line: about one DAC step and 2.6 ADC readings per pixel at OSR 128, with the rows passing at about 60~Hz against a crossover of roughly 10~Hz.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{story_1118_scan_0011_0030.png}
+  \caption{From the first trusted image feature to the first atomic pattern (PtIr on HOPG, setpoint 1~nA, bias 0.1~V). (a) Z in constant current over a 500~mV field (about 39~nm), with Y as the fast axis: an atomic step edge, plane and line levelled. (b) Current at near-constant height over a 40~mV field (about 3~nm): the first periodic pattern, plane and line levelled, Gaussian filter of 1 pixel. Axes in mV of piezo drive.}
+  \label{fig:first-images}
+\end{figure}
+
+\subsection{Large-scale topography}
+\label{sec:results:large-scale-topography}
+
+Large scans on HOPG show flat terraces separated by atomic steps (\cref{fig:topography}). Most steps are taken to be single graphite layers (0.335~nm), some double. In (a) what is probably a grain boundary crosses the terraces at an angle. The shaded reliefs (b, d) show the step edges independently of the height scale. The step heights are one of the measurements of the Z constant (see \secref{sec:results:piezo-constants}{Piezo constants}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{topography_1118_scan_0022_1125_scan_0082.png}
+  \caption{Large-scale topography of HOPG in constant current. (a, b) 8~V field (about 620~nm), setpoint 1~nA, bias 0.1~V. (c, d) 3~V field (about 230~nm), setpoint 0.1~nA, bias 0.5~V. (a, c) Height after removing a smooth background fitted with one offset per terrace, in nm at the working Z constant of 50~nm/V. (b, d) Shaded relief of the same data. Lateral scale from the mean constant of 78~nm/V.}
+  \label{fig:topography}
+\end{figure}
+
+\newpage
+\subsection{Atomic resolution}
+\label{sec:results:atomic-resolution}
+
+The atomic lattice of HOPG was resolved in all three imaging modes (see \secref{sec:introduction:how-an-stm-works}{Introduction} and \cref{fig:imaging-modes}): in the current at near-constant height (see \secref{sec:stm-build:firmware}{Software, Firmware}), in Z at constant current, and in the current at true constant height, with Z held fixed and no feedback at all, only the tilt feed-forward (\cref{fig:lattice-modes}). As is usual for graphite, only every second carbon atom is visible, namely those without a neighbour directly below them in the next layer, so the bright spots form a triangular lattice with a period of 0.246~nm \cite{Tomanek1988}. In constant current the atoms appear 1.5 to 1.8~mV high in Z (peak to peak), about 75 to 90~pm at 50~nm/V. After drift and skew are corrected, the lattice stays regular over a field of 4~nm (\cref{fig:lattice-scales}). In a rotation series of one spot, the lattice keeps its orientation on the sample while the scan frame is swapped and turned (\cref{fig:rotation-series}).
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\linewidth]{atomic_modes_1118_0090_0087_0088.png}
+  \caption{One lattice in the three imaging modes (30~mV field, about 2.1~nm, setpoint 2~nA, bias 50~mV): (a) current at near-constant height; (b) Z in constant current; (c) current at constant height, with Z held and no feedback. Background removed with a Gaussian of 8 pixels, smoothed with a 1-pixel Gaussian.}
+  \label{fig:lattice-modes}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\linewidth]{lattice_scales_1118_scan_0075_0044_0051_128px.png}
+  \caption{The lattice in the current on three scales (near-constant height, setpoint 1~nA, bias 50~mV), each a square crop of its scan: (a) scan 75, 4~nm; (b) scan 44, 2~nm; (c) scan 51, 1~nm. Plane and line levelled; blended with a Bragg filter and smoothed with a Gaussian; drift and skew corrected; resampled to 128 $\times$ 128 pixels.}
+  \label{fig:lattice-scales}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{rotation_series_1118_scan_0057_0061.png}
+  \caption{Rotation series of one spot (20~mV field, current at near-constant height, setpoint 1~nA, bias 50~mV): normal, X and Y swapped, scan frame turned by 20\degree{} and by 40\degree{}, normal again. All five are shown in the frame of the sample. The lattice keeps its orientation. Lateral drift of about 0.1~nm/s distorts (b) the most.}
+  \label{fig:rotation-series}
+\end{figure}
+
+\newpage
+\subsection{Piezo constants}
+\label{sec:results:piezo-constants}
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=0.98\linewidth]{piezo_constants_1115_1118.png}
+  \caption{The Z constant. (a) Step edges in a scan over a 5~V field (about 390~nm); inset: the forward pass of this scan, with the two fitted edges (cyan). Each curve is the median height profile across one edge, taken along y and set to zero left of the edge. The line style marks the edge (solid: upper edge in the inset, dashed: lower edge; the black lines in the legend only explain the style), the colour the scan direction (blue: forward, orange: backward). The grey band, $\pm$10~nm around the edge, is left out of the fit. The smaller step, 7.9~mV at the upper edge, gives 43~nm/V if taken as one graphite layer (0.335~nm); the larger one, 12.6~mV at the lower edge, would give 53~nm/V for an assumed two layers. (b) Setpoint steps: with the loop closed, the setpoint alternates between 1~nA and 0.1~nA (shaded: 0.1~nA). For this one decade of current, the tip retracts by 4.2~mV of Z drive (dashed: mean Z at each setpoint, drift removed), which gives 238~decades/V. This is the decay of the current per volt of Z drive, not the Z constant itself. The trace was digitised from a saved plot. (c) Step test: piezo Z voltage at which the surface is found after each coarse step, first moving away from the sample (circles), then back towards it (squares); crosses: surface outside the $\pm$10~V range. After each reversal, about 8 steps pass before the surface moves (arrows: backlash). The fits give 3.60~V per step, which is 56~nm/V for the nominal 200~nm per step. (d) All estimates against the working value of 50~nm/V (blue line); the piezo model scaled to the measured lateral constants gives a range (grey), and the free-disc model only an upper limit.}
+  \label{fig:z-constant}
+\end{figure}
+
+The lateral constants come from the graphite lattice. Its row spacing (0.213~nm), seen from several scan directions in the rotation series (\cref{fig:rotation-series}), fixes X and Y separately and the angle between them: 71.9 $\pm$ 0.4~nm/V in X and 84.0 $\pm$ 0.9~nm/V in Y, with the axes 4.4 $\pm$ 1.3\degree{} from square. This is 49 to 57~\% of the upper limit of 147~nm/V from the piezo model (see \secref{sec:stm-build:piezo-scanner}{Scan head, Piezo scanner}). These are small-signal values, measured in scan windows of 20~mV.
+
+For Z there is no lattice to calibrate against. The Z constant was instead estimated from two independent measurements and the piezo model (\cref{fig:z-constant}). Single atomic steps of graphite (0.335~nm) appear as 7.7 to 7.9~mV in Z, which gives 43~nm/V (a). One coarse step takes 3.6~V of Z, which gives 56~nm/V (c) if the step moves the tip by the nominal 200~nm; this step size follows from the geometry and was not measured at the tip (see \secref{sec:stm-build:characterisation-of-the-coarse-step}{Scan head, Characterisation of the coarse step}). The same test also shows the backlash of the coarse drive directly: after each reversal, about 8 steps (nominally 1.6~\textmu{}m) pass before the surface moves, consistent with the roughly 1560~nm found there. Scaled to the measured lateral constants, the piezo model gives 43 to 58~nm/V. As for the decay (see \secref{sec:results:tunneling-characteristics}{Tunneling characteristics}), a representative value near the centre of this span, 50~nm/V, is used as the working value (d).
+
+The setpoint steps (b) do not yield a Z constant. They give the decay per volt of Z drive, here 238~decades/V, which converts to a decay length and an apparent barrier only through the Z constant (see \secref{sec:interpretation-and-discussion:tunneling-or-contact}{Discussion, Tunneling or contact}).
+
+\newpage
+\subsection{Coarse step, electronics and drift}
+\label{sec:results:characterisation-of-the-instrument}
+
+\subsubsection{Coarse step and piezo range}
+\label{sec:results:coarse-drive}
+
+The approach is safe only if every coarse move is shorter than the range of the piezo (see \secref{sec:stm-build:approach}{Scan head, Approach}). At the working Z constant of 50~nm/V (see \secref{sec:results:piezo-constants}{Piezo constants}), the $\pm$10~V drive moves the tip over about 1~\textmu{}m, five times the nominal coarse step of 200~nm. To save time, the approach therefore combines four steps into one move of nominally 800~nm. The steps vary slightly in size (\cref{fig:coarse-step}a), but even four of the largest measured steps add up to only about 850~nm (\cref{fig:coarse-step}b).
+
+The step test confirms this without the Z constant. One step took 3.6~V of Z drive, so a move of four steps takes about 14.4~V of the available 20~V.
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=\linewidth]{coarse_step_vs_z_range.png}
+  \caption{The coarse step. (a) Motor rotation per DOUBLE step on the bench, measured with an encoder on the motor shaft (188 steps; the first 12 moves, with one stall, left out); top axis: the nominal travel at the tip. (b) The largest single step and the four-step approach move against the Z range of the piezo, 20~V $\times$ 50~nm/V.}
+  \label{fig:coarse-step}
+\end{figure}
+
+\subsubsection{Noise, bandwidth and crosstalk of the electronics}
+\label{sec:results:electronics}
+
+The noise of the current amplifier was measured in the finished instrument with the input open (\cref{fig:electronics-noise}a). Between 10 and 300~Hz its density is 72.8~fA/$\sqrt{\mathrm{Hz}}$, about 2.5 times the Johnson noise of the feedback resistor, while the receiver and the ADC alone lie well below both. Over the full bandwidth this adds up to 1.75~pA rms. The spectrum is flat except for a narrow line at 100~Hz, twice the mains frequency, whose source was not found. Possible reasons for the higher noise are given with the amplifier (see \secref{sec:stm-build:pre-amplifier}{Electronics, PreAmp}).
+
+The piezo drive follows signals up to a corner frequency of about 316~Hz (\cref{fig:electronics-noise}b), close to the 340~Hz expected from its two filter stages. This is far above the line rates used for scanning (see \secref{sec:stm-build:piezo-drive-dac}{Electronics, Piezo drive}).
+
+There is some electrical crosstalk between the piezo electrodes: a voltage on the X electrodes also appears on the Y electrodes and vice versa, at 0.73 to 0.79~\% ($-$42 dB), in phase and flat in frequency, so the coupling is resistive. One coefficient in the firmware could cancel it, but it is not used: the mechanical crosstalk of the scanner, from a standoff slightly off the centre of the disc or a top plate that is not perfectly flat, mixes the axes far more. The drive signals couple into the tip input through less than 1 fF, below 0.1~pA even at 40~V/s. Only the bias line couples more strongly (211 fF). This is not a problem, since the bias is constant during a scan (see \secref{sec:stm-build:bias-voltage}{Electronics, Bias voltage}).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{electronics_noise_and_drive.png}
+  \caption{Electronics in the finished instrument. (a) Input-current noise of the current amplifier with the input open, against the Johnson noise of its 20~M$\Omega$ feedback resistor; grey: receiver and ADC alone. (b) Gain of the piezo drive path (Z drive) against frequency, with the second-order low-pass of its two 530~Hz filter stages, as designed (dashed) and fitted to the measurement (solid).}
+  \label{fig:electronics-noise}
+\end{figure}
+
+\subsubsection{Drift}
+\label{sec:results:drift}
+
+Right after an approach, Z drifts by a few tenths of a nanometre per second (for the causes see \secref{sec:stm-build:thermal}{Isolation from the environment, Thermal}). In constant current the feedback loop follows this drift, so it does not disturb the image much. The lateral drift is smaller, about 0.1~nm/s, but nothing corrects it during a scan. A lattice image with 64 lines, each scanned forward and backward in 0.1~s per direction, takes about 13~s, and in this time the tip drifts sideways by about a nanometre. That is more than half the width of a 20~mV field, which is about 1.6~nm at 78~nm/V. The lattice images are therefore corrected for drift afterwards (see \secref{sec:results:atomic-resolution}{Atomic resolution}).
+
+\subsection{Noise and loop response}
+\label{sec:results:noise-and-loop-response}
+
+In tunneling, the current noise is 2 to 4~\% of the setpoint, which corresponds to about 2 to 3.5~pm in the gap. The spectra in \cref{fig:noise-loop}a are one example, recorded at 1~nA: with the normal loop gain the noise was 26~pA rms (2.6~\%). In the same series, raising both gains about fourfold doubled it to 53~pA, with a peak at 335~Hz. After a mechanical disturbance next to the setup (a foot stomp), it rose to 144~pA, with a comb at 13.2~Hz and its harmonics that was still visible after 9~s. With the tip retracted and the loop open, the current amplifier shows 1.75~pA rms, flat over the whole band and about 15 times below the spectra in tunneling.
+
+The response of the loop was tested with setpoint steps from 1 to 2~nA at several loop gains (\cref{fig:noise-loop}b). At 2.8 times the gains in use, the loop no longer settles but oscillates continuously. At the gains in use, the gain margin is about 2.3 and the phase margin about 80\degree{}, calculated by fitting the control loop model to this test.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{noise_and_loop_1115_1125.png}
+  \caption{Noise and loop response, PtIr on HOPG. (a) Spectra of the current at 1~nA, logarithmic loop; the legend gives the rms current and its share of the setpoint. (b) Response of ln(I / setpoint) to a setpoint step from 1 to 2~nA, averaged over three steps.}
+  \label{fig:noise-loop}
+\end{figure}
+
+\section{Interpretation and discussion}
+\label{sec:interpretation-and-discussion}
+
+\subsection{Tunneling or contact}
+\label{sec:interpretation-and-discussion:tunneling-or-contact}
+
+In the first sessions, with tungsten tips on gold and ordinary graphite, the current fell by only 14 to 18~decades/V when the tip was retracted, compared with 220 to 300~decades/V for PtIr tips on HOPG (see \secref{sec:results:tunneling-characteristics}{Results, Tunneling characteristics}). These first decays were too shallow for tunneling and varied from one measurement to the next, which rules out a stable tunneling gap. The most likely explanation is a thin oxide on the tip or contamination on the surfaces of the gold and the ordinary (non-HOPG) graphite, so that the current changed with the contact pressure rather than with the width of a gap. Since the hardware was the same in both cases, the difference from PtIr on HOPG must lie in the tip or the surface; the tungsten tips were never tried on HOPG, so the two cannot be separated. The apparent barrier of about 1.3~eV found with PtIr on HOPG is well below the work functions of tip and sample, but typical for tunneling in air, where adsorbates lower the barrier (see \secref{sec:introduction:tunneling-theory}{Introduction, Tunneling theory}). Since it is derived from the decay through the Z constant, it inherits the uncertainties of both (see \secref{sec:results:piezo-constants}{Results, Piezo constants}): the spread of the decay from 220 to 300~decades/V alone places it between 1.0 and 1.8~eV, and a Z constant between 40 and 60~nm/V alone between 0.9 and 2.0~eV.
+
+\subsection{Real or artefact}
+\label{sec:interpretation-and-discussion:real-or-artefact}
+
+Since a periodic pattern can also come from the instrument itself, the lattice was accepted as a feature of the surface only if it appeared consistently in the forward and backward lines, in repeated scans and later sessions, and with the scan frame swapped and rotated. The rotation is the most telling check: a pattern caused by noise or vibration is tied to the scan lines and turns with the frame, whereas a feature of the surface keeps its orientation on the sample (\cref{fig:rotation-series}). The instrument does add artefacts of its own, but none that could create a lattice. Drift shears the images and the unequal X and Y axes skew them; both are corrected in the lattice images (\cref{fig:lattice-scales}). The 17~\% difference between X and Y and the 4\degree{} skew most likely come from the scanner itself (unevenly cut electrodes, standoff slightly off centre, possibly partly depolarised ceramic). Sudden tip changes, single noisy lines and disturbances from the surroundings, such as loud noises or people talking or walking nearby, cannot be corrected and remain in the data. That such ordinary disturbances still reach the current shows the limits of the vibration isolation and the acoustic damping. None of them, however, prevented the lattice from being resolved.
+
+\subsection{Piezo constants}
+\label{sec:interpretation-and-discussion:piezo-constants}
+
+The lateral constants are known much more precisely than the Z constant, because they are calibrated directly against the graphite lattice, whose row spacing is known. The rotation series images the same lattice from several scan directions, which fixes X, Y and the angle between them separately (see \secref{sec:results:piezo-constants}{Results, Piezo constants}). This calibration, however, uses scan windows of only 20~mV, while the drive spans $\pm$10~V. The piezo model predicts that the deflection grows linearly with the voltage, so the constants should hold over the whole range, but there was no way to check this: the lattice cannot be resolved in large scans, and no other length standard was available. Piezo ceramics also show hysteresis and creep, so the deflection over large moves may deviate from the small-signal value. The lateral scale of large scans, such as those in \cref{fig:topography}, is therefore only approximate.
+
+The Z constant is less certain: the methods disagree by about 30~\% (\cref{fig:z-constant}d), and each rests on an assumption. The step edges assume that the smallest steps are single graphite layers; double layers would give about 86~nm/V, far above the other estimates. The step test assumes the nominal coarse step of 200~nm at the tip, which was never measured there and may fall short through the coupler, the screw and the kinematic mount. The scaled model relies on the ratio between model and measurement being the same for the vertical and the lateral deflection. The working value of 50~nm/V lies between these estimates, and its uncertainty carries over to all height numbers, such as the terraces in \cref{fig:topography}, and to the apparent barrier (see \secref{sec:results:piezo-constants}{Results, Piezo constants}).
+
+\subsection{Noise and resolution}
+\label{sec:interpretation-and-discussion:noise-and-resolution}
+
+In tunneling, the current noise of 2 to 4~\% corresponds to 2 to 3.5~pm in the gap, 20 to 45 times less than the corrugation of 75 to 90~pm in constant current, so the resolution is not limited by noise. The electronics are not its source: the current amplifier alone contributes 1.75~pA, more than ten times less than the noise in tunneling, and the DAC step of 15~pm in Z is divided by the sigma-delta modulation to about 1 to 2~pm (see \secref{sec:stm-build:piezo-drive-dac}{Electronics, Piezo drive}). The noise therefore arises in the gap itself, from vibration that passes the isolation, from the tip, and from the loop, which amplifies it near its crossover once the gains are raised (\cref{fig:noise-loop}a). At the normal loop gain the spectrum shows no dominant resonance, so the remaining noise could not be assigned to a single source. What limits the images instead are thermal drift and piezo creep, which shear the lattice within a frame, and the hardware: the DAC step and the ADC rate bound the field size, the pixel count and the line time, and the crossover of the loop has to stay below the frequency at which the atomic rows pass under the tip (see \secref{sec:results:from-the-first-scan-to-the-lattice}{Results, From the first scan to the lattice}).
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+\subsection{Summary}
+\label{sec:conclusions:summary}
+
+This instrument, built for around 600~CHF, well within its budget of 1000~CHF, resolved the atomic lattice of HOPG in air at room temperature, in all three imaging modes. It meets the requirements set at the start: the gap stays constant to a few picometres, the tip is positioned to a fraction of the lattice constant of 0.246~nm, the current is measured to picoamperes and, once its settings were tuned, the coarse approach brings the tip into tunneling reliably, if slowly, in about an hour. Its atomic images of graphite clearly show the lattice. The large-scale scans show little beyond terraces and steps, because the HOPG surface is very flat; how well the instrument images rougher surfaces will only show once gold can be imaged. Commercial instruments remain ahead: many work in ultra-high vacuum, and they have much stiffer scan heads and much heavier vibration isolation.
+
+\subsection{Possible improvements}
+\label{sec:conclusions:outlook}
+
+With the present instrument, several experiments remain open: imaging gold, with large-area scans on flame-annealed films, imaging further samples, and I-V spectroscopy. The instrument itself could be improved in several places:
+
+\begin{itemize}
+  \item \textbf{Coupler.} A stiffer coupler, or an entirely different mechanical coupling between motor and screw, could replace the 3D-printed one. This would reduce the backlash after a reversal, which would make the step test, and with it the Z constant, more reliable. It would also make the coarse drive easier to use: a retraction would take effect at once, which matters, for example, when drift brings the surface close to the fully retracted piezo and the tip has to be withdrawn.
+  \item \textbf{Rough positioning.} A coarse distance measurement, for example a capacitive measurement between tip and sample, or a small camera that watches the tip and its reflection in the sample from the side, could bring the tip to within micrometres of the surface before the slow automatic approach starts. This would shorten the approach considerably.
+  \item \textbf{Piezo scanner.} A large part of the drift is suspected to come from creep of the piezo. A purpose-built scanner, such as a piezo tube, would creep less, be stiffer and come with known constants, but it alone typically costs about as much as this entire instrument.
+  \item \textbf{Heavier isolation.} A considerably heavier suspended mass, of the order of tens of kilograms, would improve the vibration rejection. Such a mass is impractical on springs, so the suspension would likely have to change, for example to elastomer dampers.
+  \item \textbf{Tip wire.} The thin wire from the tip to the PreAmp probably moves noticeably during scans and may be the source of the 13.2~Hz mode (see \secref{sec:results:noise-and-loop-response}{Results, Noise and loop response}). Fixing it in place, or replacing the insulated repair wire, about 0.4~mm thick, with enamelled copper wire of 38~AWG, well under 0.2~mm, would reduce the vibration it couples into the tip.
+  \item \textbf{Vacuum.} Loud sounds, tested with hand claps, still show up as large spikes in the current, and even normal speech visibly disturbs the scans. A rough vacuum around the scan head would block the path of the sound, but it would cost a lot: besides a pump, it needs a vacuum-tight chamber and feedthroughs for all the cables, and a single multi-pin feedthrough alone costs several hundred CHF. It would also make the thermal drift worse. In vacuum, convection no longer carries the heat of the stepper motor away, so the scan head would cool more slowly after an approach and keep drifting for longer.
+  \item \textbf{Faster ADC.} A faster converter with digital averaging would allow faster scans at similar noise levels; the instrument profits more from speed than from the full 24 bits.
+\end{itemize}
+
+\subsection{Lessons learned}
+\label{sec:conclusions:lessons-learned}
+
+Several lessons from the build may help others who attempt the same. The choice of sample and tip decides whether anything can be seen at all, however good the instrument is. Tungsten tips on ordinary graphite and on gold gave no usable images. PtIr tips tunneled on HOPG from the first session, and this combination is strongly recommended for first tests. The decay of the current with the gap is the most useful first diagnostic: it shows at once whether the current is tunneling or the tip is in contact. It can only be read, however, if the Z constant is roughly known; with contact on gold, it took several days to rule out that the Z constant was simply very small. A crash into the surface can destroy the tip, but not every contact does: as long as the tip only grazes the surface within the range of the piezo, for example at a sharp feature during a scan, and is never pushed in by a failed approach or by handling, it often remains usable. The PtIr tip in \cref{fig:ptir-tip}b touched the surface softly in this way numerous times and still resolved the lattice. Finally, careful electronic design pays off: the current chain was simulated as a whole, down to the noise of its feedback resistor, and the noise of the electronics never limited the images.
+
+\section{Code and data availability}
+\label{sec:code-and-data-availability}
+
+All design files, including the CAD files of the mechanics and the ECAD files and schematics of the electronics, as well as the firmware and software, the detailed characterisation reports and the scan and tunneling data behind the figures, are available in the project repository at \url{https://github.com/luztraplet/homebuilt-stm}.
+
+\section{Acknowledgments}
+\label{sec:acknowledgments}
+
+This project was carried out as two semester projects: that of Luzian Trapletti, supervised by Dr.~Adam Wang from the group of Prof.~Dr.~Hua Wang, and that of Ruben Leuzinger, supervised by PD~Dr.~Yves Acremann.
+
+We are above all grateful to PD~Dr.~Yves Acremann, whose support made this project possible. He shared his expertise in electronics and in microscopy and provided soldering stations and a room in which the instrument could be set up. He also arranged the etching of the tips, the platinum-iridium wire and the HOPG sample, and he was always open to questions.
+
+We thank Prof.~Dr.~Andreas Vaterlaus for providing the platinum-iridium wire and the HOPG sample, Dr.~Joël Rehmann for his help with etching the tips, and Leo Burkart for taking photos of the instrument. The idea for this project goes back to Prof.~Dr.~Jérôme Faist. We also thank John Alexander, Dan Berard and Jürgen Müller, who documented their home-built STMs online; we relied on their work throughout the project.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.6\linewidth]{photos/team.jpg}
+  \caption{From left to right: Ruben Leuzinger, Yves Acremann and Luzian Trapletti.}
+  \label{fig:team}
+\end{figure}
+
+\subsection{Use of AI tools}
+\label{sec:acknowledgments:use-of-ai-tools}
+
+During this project, the authors used an AI assistant, Claude by Anthropic, to help with understanding concepts in the design, writing the software, drafting this report and creating figures. The authors reviewed all the content created with AI and take full responsibility for the project and this report.
+
+%------------------------------------------------------------------------------------------------------------
+%YOUR REPORT ENDS HERE, THEN THE BIBLIOGRAPHY IS CREATED AND DOCUMENT ENDED
+%------------------------------------------------------------------------------------------------------------
+\newpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\setlength{\bibsep}{4pt}
+\renewcommand{\bibfont}{\small}
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+%------------------------------------------------------------------------------------------------------------
+%APPENDICES
+%------------------------------------------------------------------------------------------------------------
+\newpage
+
+\phantomsection
+\addcontentsline{toc}{section}{Appendix: Parts list}
+\section*{Appendix: Parts list}
+\label{sec:appendix:parts-list}
+
+The table lists all parts except the components on the three circuit boards; those, and the design files, are in the project repository (see \secref{sec:code-and-data-availability}{Code and data availability}). Any equivalent part will do; part numbers are given where a part is hard to find.
+
+{\small
+\begin{longtable}{@{}>{\raggedright}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.67\linewidth}@{}}
+  \toprule
+  Part & Specification \\
+  \midrule
+  \endfirsthead
+  \toprule
+  Part & Specification \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \multicolumn{2}{@{}l}{\textit{Scan head}} \\*
+  Base and top plate & CNC machined \\
+  Sliding coupler & 3D printed \\
+  Piezo disc & Buzzer element, 20~mm steel plate with 15~mm ceramic (PUI Audio AB2072S) \\
+  Ceramic standoff & Tube, 4.5~mm outside, 1.6~mm inside, 10~mm long (Essentra CER-3) \\
+  Tip holder & Pin receptacle for 0.20 to 0.33~mm wire (Mill-Max 0621-0-15-15-04-27-10-0) \\
+  Sample insulator & Piece of single-sided FR4 circuit board \\
+  Copper sealing ring & 2$\times$, 18 $\times$ 22 $\times$ 1~mm, clamp the piezo disc \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textit{Coarse approach}} \\*
+  Stepper motor & Round NEMA 14, 0.9\degree{} per step, 0.5 A, 36 $\times$ 12~mm (OYOSTEPPER 14HR05-0504S) \\
+  Fine-thread screws & M3 $\times$ 0.20: 1$\times$ 15~mm (Thorlabs F3ES15) and 2$\times$ 20~mm (Thorlabs F3ES20) \\
+  Threaded bushings & 3$\times$, M3 $\times$ 0.20, 7~mm long (Thorlabs F3ESN1P) \\
+  Screw knobs & 2$\times$, M3 $\times$ 0.20 (Thorlabs F3ESK1) \\
+  Dowel pins & 6$\times$, hardened steel, 3 $\times$ 8~mm, V-grooves of the kinematic mount \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textit{Tip and sample}} \\*
+  Tip wire & 0.25~mm PtIr, cut to a tip, or about 0.18~mm tungsten, etched \\
+  Sample & HOPG \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textit{Electronics and cables}} \\*
+  Circuit boards & Mainboard, Headconnect and PreAmp \\
+  Board standoffs & Brass, M3, hot-glued to the aluminium enclosures \\
+  Microcontroller & Teensy 4.0 \\
+  Stepper driver & TMC2208 module \\
+  Slow-start circuit & IRF520, two 100~k$\Omega$ resistors, 100~nF, 10~\textmu{}F \\
+  Perfboard & For the slow start, the Teensy and the stepper driver \\
+  Twinax cable & 32~AWG, for the tunneling signal (Molex 100068-0071) \\
+  Repair wire & 34~AWG, insulated, connects the scan head to the boards \\
+  Thin insulated wire & 30~AWG, silicone, for all other cables \\
+  Cable connectors & JST SH, 1.0~mm pitch, 3, 4 and 6 pins \\
+  Mainboard cage & Aluminium, 145 $\times$ 121 $\times$ 39~mm (Hammond 1590XX) \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textit{Power supply}} \\*
+  Battery and charger & 6S lithium, 1400 mAh, for the analog electronics \\
+  Battery connector & XT60, panel mount \\
+  Motor power supply & 12~V power brick \\
+  Motor supply connector & Barrel jack, 5.5 $\times$ 2.1~mm, panel mount \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textit{Isolation and shielding}} \\*
+  Scan head cage & Aluminium box, 165 $\times$ 127 $\times$ 73~mm (Hammond 1550WL) \\
+  Tower pipes & Metal, 22~mm OD, cut to length (3$\times$ 77, 46 and 21~cm) \\
+  Quartz sand & Fills the tower pipes \\
+  Tower corners & 6$\times$, 3D printed \\
+  Springs & 3$\times$, 1~mm wire, cut to length (50~cm), about 120~N/m each \\
+  Platform & Wooden plate, cut to size, hangs from the springs \\
+  Weights & 3$\times$, standard 1.25~kg weight plates, screwed to platform \\
+  Eddy current brake, metal & Thin aluminium sheets, cut and stacked \\
+  Eddy current brake, magnets & Hard drive magnets \\
+  Sorbothane & 40 durometer, 3.2~mm thick, a few square centimetres are enough \\
+  Sound insulation mats & Neoprene, 10~mm thick, line the scan head cage \\
+  \addlinespace
+  \multicolumn{2}{@{}l}{\textit{Glue}} \\*
+  Retaining compound & Loctite 648, for the threaded bushings in the plates \\
+  Epoxy and CA glue & Used in many places \\
+  Hot glue & For the board standoffs \\
+\end{longtable}
+}
+
+\end{document}

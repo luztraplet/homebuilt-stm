@@ -1,0 +1,20 @@
+{
+ "kind": "noise",
+ "plot": "noise",
+ "ok": true,
+ "n": 8502,
+ "fs": 1700.680272107464,
+ "rms_i_pA": 1.749581330814531,
+ "rms_z_V": 0.0,
+ "peaks": [],
+ "start": {
+  "s": 5.0,
+  "state": "IDLE",
+  "fb": 0,
+  "t": 40.173671999999996
+ },
+ "end": {
+  "reason": "done"
+ },
+ "nm_per_V_z": 86.0
+}

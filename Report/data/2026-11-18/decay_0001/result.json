@@ -1,0 +1,51 @@
+{
+ "kind": "decay",
+ "plot": "decay",
+ "two_leg_fit": {
+  "ok": true,
+  "verdict": "exponential",
+  "n_out": 91,
+  "n_back": 83,
+  "onset_z": {
+   "out": 4.52066
+  },
+  "s_per_V": 652.4338453827957,
+  "s_se": 9.672853462813196,
+  "decades_per_V": 283.34841885666754,
+  "drift_V_per_s": -0.007327053462715902,
+  "hyst_ln": -2.5852231781841604,
+  "r2": 0.9640801414495761,
+  "resid_rms": 0.17835674031847984,
+  "decades_covered": 1.4851703181773814,
+  "ramp_speed_V_per_s": 0.10135135133391542,
+  "drift_confounds": false
+ },
+ "retract_leg_fit": {
+  "ok": true,
+  "n": 91,
+  "verdict": "exponential",
+  "onset_z": 4.52066,
+  "n_trimmed": 20,
+  "slope_per_V": -602.3105715808954,
+  "intercept": 2728.2736618010426,
+  "decades_per_nm": 3.4877354350610186,
+  "decades_per_A": 0.3487735435061019,
+  "decay_length_A": 1.245204775389317,
+  "phi_eV": 0.614368615591571,
+  "r2": 0.95005634422357,
+  "resid_rms": 0.20477395742935953,
+  "decades_covered": 1.4791621959274628
+ },
+ "nm_per_V_z": 75.0,
+ "live": false,
+ "start": {
+  "z0": 4.51948,
+  "i0": 495.47,
+  "t": 1128.9634389999999
+ },
+ "end": {
+  "z": "4.51953",
+  "reason": "span",
+  "returned": "1"
+ }
+}

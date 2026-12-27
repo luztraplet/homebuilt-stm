@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editors and tools
+.idea/
+.vscode/
+.claude/
+
+# Windows and macOS
+Thumbs.db
+[Dd]esktop.ini
+.DS_Store
+
+# Measurement data
+Software/data/
+Development/characterisation/electrical/data/
+Development/characterisation/stepper/data/
+
+# Altium working files
+History/
+__Previews/
+Project Logs*/
+Project Outputs*/
+*.PrjPcbStructure
+*.metadata

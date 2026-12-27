@@ -1,0 +1,1316 @@
+{
+ "started": "2026-11-18 16:18:42",
+ "finished": "2026-11-18 16:18:56",
+ "partial": false,
+ "pixels_valid": 4096,
+ "pixels_total": 4096,
+ "backward_valid": 4096,
+ "nm_per_V": 75.0,
+ "nm_per_V_lat": 95.0,
+ "note": "Z uses nm_per_V and X, Y use nm_per_V_lat; both are PROVISIONAL unless a calibration was accepted, they are not validated piezo calibrations.",
+ "params": {
+  "nx": 64,
+  "ny": 64,
+  "size": 0.02,
+  "x0": 0.0,
+  "y0": -1.0,
+  "line_time": 0.1,
+  "bias": 0.05,
+  "sp": 1000.0,
+  "mode": 1,
+  "scale": 0.05,
+  "tx": 0.03871,
+  "ty": -0.11196,
+  "repeat": 0,
+  "bwd": 1,
+  "z0": -0.68656,
+  "angle": 0.0,
+  "swap": 0
+ },
+ "lowpass_sigma_px": 1.0,
+ "settings": {
+  "time": "2026-11-18 16:18:42",
+  "params": {
+   "step_mode": 512.0,
+   "units_per_move": 1.0,
+   "current_mA": 300.0,
+   "move_ms": 40.0,
+   "prewait_ms": 20.0,
+   "hold_ms": 20.0,
+   "settle_ms": 20.0,
+   "cur_ramp_ms": 20.0,
+   "soft": 1.0,
+   "backlash_units": 12.0,
+   "step_chunk": 1.0,
+   "dir_invert": 1.0,
+   "step_hold_z0": 0.0,
+   "z_invert": 1.0,
+   "setpoint_pA": 1000.0,
+   "kp": 5.48e-07,
+   "ki": 0.000309,
+   "loop_log": 1.0,
+   "kp_log": 0.0026,
+   "ki_log": 2.9,
+   "isign": 1.0,
+   "trip_factor": 100.0,
+   "fb_tol": 0.3,
+   "z_pin_ms": 500.0,
+   "approach_span_V": 20.0,
+   "approach_speed_Vps": 1.0,
+   "approach_wait_ms": 100.0,
+   "detect_frac": 0.5,
+   "detect_n": 3.0,
+   "detect_backoff_V": 0.0,
+   "max_steps": 2000.0,
+   "approach_center": 0.0,
+   "approach_mid_V": 0.0,
+   "scan_size_V": 0.02,
+   "scan_nx": 64.0,
+   "scan_ny": 64.0,
+   "line_time_s": 0.1,
+   "scan_x0_V": 0.0,
+   "scan_y0_V": -1.0,
+   "scan_mode": 1.0,
+   "scan_loop_scale": 0.05,
+   "scan_tilt_x": 0.0387099,
+   "scan_tilt_y": -0.111955,
+   "scan_repeat_line": 0.0,
+   "scan_angle_deg": 0.0,
+   "scan_swap_xy": 0.0,
+   "decay_span_V": 0.02,
+   "decay_speed_Vps": 0.1,
+   "iv_min_V": -0.5,
+   "iv_max_V": 0.5,
+   "iv_time_s": 1.0,
+   "iv_cycles": 1.0,
+   "iv_ref_factor": 3.0,
+   "slew_Vps": 10.0,
+   "retract_slew_Vps": 100.0,
+   "tel_hz": 100.0,
+   "dac_sd_div": 8.0,
+   "x0_V": 0.0023,
+   "y0_V": 0.0021,
+   "z0_V": 0.1035,
+   "z_eps": 0.0081
+  },
+  "params_source": "firmware status",
+  "firmware_status": {
+   "state": "TUNNELING",
+   "pwr": "1",
+   "fb": "1",
+   "bias": "0.05000",
+   "home": "1648",
+   "moves": "607",
+   "drops": "0",
+   "fault": "0",
+   "zeroi": "1",
+   "X": "0.00000",
+   "Y": "-1.00000",
+   "Z": "-0.68787",
+   "bsettled": "1",
+   "rate": "1687.0",
+   "stepsign": "1",
+   "dirfwd": "LOW",
+   "proto": "2",
+   "ipk": "1140.43",
+   "ipksat": "0",
+   "isr_us": "18.0",
+   "step_mode": "512",
+   "units_per_move": "1",
+   "current_mA": "300",
+   "move_ms": "40",
+   "prewait_ms": "20",
+   "hold_ms": "20",
+   "settle_ms": "20",
+   "cur_ramp_ms": "20",
+   "soft": "1",
+   "backlash_units": "12",
+   "step_chunk": "1",
+   "dir_invert": "1",
+   "step_hold_z0": "0",
+   "z_invert": "1",
+   "setpoint_pA": "1000",
+   "kp": "5.48e-07",
+   "ki": "0.000309",
+   "loop_log": "1",
+   "kp_log": "0.0026",
+   "ki_log": "2.9",
+   "isign": "1",
+   "trip_factor": "100",
+   "fb_tol": "0.3",
+   "z_pin_ms": "500",
+   "approach_span_V": "20",
+   "approach_speed_Vps": "1",
+   "approach_wait_ms": "100",
+   "detect_frac": "0.5",
+   "detect_n": "3",
+   "detect_backoff_V": "0",
+   "max_steps": "2000",
+   "approach_center": "0",
+   "approach_mid_V": "0",
+   "scan_size_V": "0.02",
+   "scan_nx": "64",
+   "scan_ny": "64",
+   "line_time_s": "0.1",
+   "scan_x0_V": "0",
+   "scan_y0_V": "-1",
+   "scan_mode": "1",
+   "scan_loop_scale": "0.05",
+   "scan_tilt_x": "0.0387099",
+   "scan_tilt_y": "-0.111955",
+   "scan_repeat_line": "0",
+   "scan_angle_deg": "0",
+   "scan_swap_xy": "0",
+   "decay_span_V": "0.02",
+   "decay_speed_Vps": "0.1",
+   "iv_min_V": "-0.5",
+   "iv_max_V": "0.5",
+   "iv_time_s": "1",
+   "iv_cycles": "1",
+   "slew_Vps": "10",
+   "retract_slew_Vps": "100",
+   "tel_hz": "100",
+   "dac_sd_div": "8",
+   "x0_V": "0.0023",
+   "y0_V": "0.0021",
+   "z0_V": "0.1035",
+   "z_eps": "0.0081"
+  },
+  "status_age_s": 0.4657933712005615,
+  "firmware_proto": "2",
+  "software_proto": 2,
+  "session": {
+   "max_current": {
+    "i_pA": 119162.52,
+    "sat": false,
+    "time": "15:53:48",
+    "context": "TUNNELING"
+   },
+   "simulator": false
+  },
+  "model": {
+   "kz_nm_per_V": 75.0,
+   "kz_uncert": 0.348,
+   "s_per_V": 280.2962719062587,
+   "s_source": "2 decay / setpoint-step test(s) combined",
+   "phi_eV_assumed": 2.2,
+   "t_lat_s": 0.0009695304166570293,
+   "loop_gain_corr": 0.5627492064938966,
+   "step_uncert": 0.1
+  },
+  "last_results": {
+   "setpoint_steps": null,
+   "speed_test": null,
+   "loop_tune": null,
+   "kz_measurements": [
+    {
+     "rel": 0.03,
+     "when": "2026-11-15 11:28",
+     "step_nm": 200.0,
+     "backlash_rev": 7.7,
+     "backlash_fwd": 7.765220387808892,
+     "kind": "step",
+     "value": 27.14395736851791,
+     "good": true,
+     "included": false,
+     "t": 0.0,
+     "detail": "earlier step test"
+    },
+    {
+     "kind": "decay",
+     "value": 484.4667979220148,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794771503.1502805,
+     "when": "2026-11-15 20:38",
+     "detail": "noisy, R2 0.871, 0.8 decades",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 347.7289680745149,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794771513.051196,
+     "when": "2026-11-15 20:38",
+     "detail": "not exponential, R2 0.750, 0.8 decades",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 416.622413393079,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794771801.8359458,
+     "when": "2026-11-15 20:43",
+     "detail": "noisy, R2 0.862, 0.9 decades",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 395.4700772561491,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794771825.2056985,
+     "when": "2026-11-15 20:43",
+     "detail": "noisy, R2 0.943, 0.8 decades",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 350.46265566464916,
+     "rel": 0.07361320471070852,
+     "good": true,
+     "included": false,
+     "t": 1794771866.1982126,
+     "when": "2026-11-15 20:44",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 343.8279450881006,
+     "rel": 0.05,
+     "good": true,
+     "included": true,
+     "t": 1794771967.5839293,
+     "when": "2026-11-15 20:46",
+     "detail": "exponential, R2 0.979, 1.8 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 208.70210915262615,
+     "rel": 0.05,
+     "good": true,
+     "included": false,
+     "t": 1794771989.3987582,
+     "when": "2026-11-15 20:46",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 228.50382340043907,
+     "rel": 0.05,
+     "good": true,
+     "included": false,
+     "t": 1794772011.0204968,
+     "when": "2026-11-15 20:46",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 474.53108240182365,
+     "rel": 0.05,
+     "good": true,
+     "included": true,
+     "t": 1794772108.566568,
+     "when": "2026-11-15 20:48",
+     "detail": "exponential, R2 0.962, 1.5 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 575.9103929568522,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794772115.1688645,
+     "when": "2026-11-15 20:48",
+     "detail": "noisy, R2 0.938, 1.3 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 547.2659514196774,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794772119.5524337,
+     "when": "2026-11-15 20:48",
+     "detail": "noisy, R2 0.935, 1.2 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 52.30079917786282,
+     "rel": 0.13712647822012675,
+     "good": true,
+     "included": true,
+     "t": 1794774781.1404014,
+     "when": "2026-11-15 21:33",
+     "detail": "3.82 V per unit, backlash 7.6/10.7 units, end done",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 60.01176132437036,
+     "rel": 0.06090558819089473,
+     "good": true,
+     "included": true,
+     "t": 1794779767.2214217,
+     "when": "2026-11-15 22:56",
+     "detail": "3.33 V per unit, backlash 7.8/8.9 units, end done",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 464.9375756199345,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779830.2698061,
+     "when": "2026-11-15 22:57",
+     "detail": "not exponential, R2 0.748, 1.6 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 108.29513880295389,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779834.4107132,
+     "when": "2026-11-15 22:57",
+     "detail": "not exponential, R2 0.813, 2.0 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 266.8497469583388,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779850.3176565,
+     "when": "2026-11-15 22:57",
+     "detail": "not exponential, R2 0.701, 1.2 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 112.89187024600793,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779857.166618,
+     "when": "2026-11-15 22:57",
+     "detail": "not exponential, R2 0.760, 1.0 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 16.653045408709733,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779883.58367,
+     "when": "2026-11-15 22:58",
+     "detail": "not exponential, R2 0.385, 1.9 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 204.55634521504538,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794780053.0083234,
+     "when": "2026-11-15 23:00",
+     "detail": "not exponential, R2 0.698, 1.7 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 86.86838998560216,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794780065.551157,
+     "when": "2026-11-15 23:01",
+     "detail": "not exponential, R2 0.643, 1.9 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 87.26391868469476,
+     "rel": 0.05,
+     "good": true,
+     "included": true,
+     "t": 1794780079.6127741,
+     "when": "2026-11-15 23:01",
+     "detail": "exponential, R2 0.951, 1.8 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 91.64056699902626,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794780103.9315026,
+     "when": "2026-11-15 23:01",
+     "detail": "not exponential, R2 0.748, 1.9 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 62.761031424121214,
+     "rel": 0.0631867771438251,
+     "good": true,
+     "included": false,
+     "t": 1794780227.2673743,
+     "when": "2026-11-15 23:03",
+     "detail": "3.19 V per unit, backlash 7.8/8.9 units, end done",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 54.819350117458775,
+     "rel": 0.07999848092917408,
+     "good": true,
+     "included": false,
+     "t": 1794780407.811109,
+     "when": "2026-11-15 23:06",
+     "detail": "3.65 V per unit, backlash 8.3/8.3 units, end done",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 1019.0163252183868,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794995712.1828866,
+     "when": "2026-11-18 10:55",
+     "detail": "noisy, R2 0.909, 1.6 decades",
+     "conditions": {
+      "setpoint_pA": 500.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 652.4338453827957,
+     "rel": 0.05,
+     "good": true,
+     "included": false,
+     "t": 1794995727.0194862,
+     "when": "2026-11-18 10:55",
+     "detail": "exponential, R2 0.964, 1.5 decades",
+     "conditions": {
+      "setpoint_pA": 500.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 655.257519359479,
+     "rel": 0.05464416694574722,
+     "good": true,
+     "included": false,
+     "t": 1794995753.094266,
+     "when": "2026-11-18 10:55",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 500.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 79.70851125086372,
+     "rel": 0.02575776074213448,
+     "good": true,
+     "included": false,
+     "t": 1794996132.3409054,
+     "when": "2026-11-18 11:02",
+     "detail": "forward 2.51 V per unit, reverse 2.95 V, backlash 6.9/5.9 units, drift subtracted, end done",
+     "conditions": {
+      "setpoint_pA": 500.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 718.9718419212197,
+     "rel": 0.05179750170631441,
+     "good": true,
+     "included": true,
+     "t": 1795001032.2793405,
+     "when": "2026-11-18 12:23",
+     "detail": "exponential, R2 0.971, 1.9 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 606.4449377474059,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1795001040.4156504,
+     "when": "2026-11-18 12:24",
+     "detail": "noisy, R2 0.939, 1.8 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 547.4373116387953,
+     "rel": 0.06399543925810078,
+     "good": true,
+     "included": true,
+     "t": 1795001053.5491621,
+     "when": "2026-11-18 12:24",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    }
+   ]
+  },
+  "pc": {
+   "nm_per_V_z": 75.0,
+   "nm_per_V_lat": 95.0,
+   "port": "COM3",
+   "plot_window_s": 10.0,
+   "modes": [
+    "approach",
+    "scan",
+    "noise"
+   ],
+   "lowpass_sigma_px": 1.0
+  },
+  "gui_settings": {
+   "port": "COM3",
+   "window": 10.0,
+   "bias": 0.05,
+   "params": {
+    "decay_span_V": 0.02,
+    "decay_speed_Vps": 0.1,
+    "approach_speed_Vps": 1.0,
+    "setpoint_pA": 1000.0,
+    "line_time_s": 0.1,
+    "scan_nx": 64.0,
+    "scan_ny": 64.0,
+    "scan_size_V": 0.02,
+    "trip_factor": 100.0,
+    "detect_frac": 0.5,
+    "kp": 5.48e-07,
+    "ki": 0.000309,
+    "approach_span_V": 20.0,
+    "scan_x0_V": 0.0,
+    "scan_y0_V": -1.0,
+    "kp_log": 0.0026,
+    "ki_log": 2.9,
+    "iv_min_V": -0.5,
+    "iv_max_V": 0.5,
+    "iv_time_s": 1.0,
+    "approach_center": 0,
+    "scan_tilt_x": 0.0387099,
+    "scan_tilt_y": -0.111955,
+    "scan_repeat_line": 0,
+    "iv_cycles": 1.0,
+    "approach_mid_V": 0.0,
+    "scan_mode": 1,
+    "units_per_move": 1.0,
+    "scan_swap_xy": 0,
+    "scan_angle_deg": 0.0
+   },
+   "calib_factor": 10.0,
+   "calib_period": 0.5,
+   "calib_cycles": 8,
+   "nm_per_V_z": 75.0,
+   "nm_per_V_lat": 95.0,
+   "stream_s": 10.0,
+   "collapsed": {
+    "connection": false,
+    "readout": false,
+    "feedback": false,
+    "coarse": false,
+    "scan": false,
+    "calibration": true,
+    "plots": false
+   },
+   "auto_units": 0,
+   "alarm": 1,
+   "lowpass_sigma": 1.0,
+   "model": {
+    "kz_nm_per_V": 75.0,
+    "kz_uncert": 0.348,
+    "s_per_V": 280.2962719062587,
+    "s_source": "2 decay / setpoint-step test(s) combined",
+    "phi_eV": 2.2,
+    "step_uncert": 0.1,
+    "t_lat_s": 0.0009695304166570293,
+    "loop_gain_corr": 0.5627492064938966
+   },
+   "speedtest_dz": 1.5,
+   "speedtest_vmax": 10.0,
+   "step_test_max": 25,
+   "step_test_unit": "200",
+   "kz_measurements": [
+    {
+     "rel": 0.03,
+     "when": "2026-11-15 11:28",
+     "step_nm": 200.0,
+     "backlash_rev": 7.7,
+     "backlash_fwd": 7.765220387808892,
+     "kind": "step",
+     "value": 27.14395736851791,
+     "good": true,
+     "included": false,
+     "t": 0.0,
+     "detail": "earlier step test"
+    },
+    {
+     "kind": "decay",
+     "value": 484.4667979220148,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794771503.1502805,
+     "when": "2026-11-15 20:38",
+     "detail": "noisy, R2 0.871, 0.8 decades",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 347.7289680745149,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794771513.051196,
+     "when": "2026-11-15 20:38",
+     "detail": "not exponential, R2 0.750, 0.8 decades",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 416.622413393079,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794771801.8359458,
+     "when": "2026-11-15 20:43",
+     "detail": "noisy, R2 0.862, 0.9 decades",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 395.4700772561491,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794771825.2056985,
+     "when": "2026-11-15 20:43",
+     "detail": "noisy, R2 0.943, 0.8 decades",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 350.46265566464916,
+     "rel": 0.07361320471070852,
+     "good": true,
+     "included": false,
+     "t": 1794771866.1982126,
+     "when": "2026-11-15 20:44",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 100.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 343.8279450881006,
+     "rel": 0.05,
+     "good": true,
+     "included": true,
+     "t": 1794771967.5839293,
+     "when": "2026-11-15 20:46",
+     "detail": "exponential, R2 0.979, 1.8 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 208.70210915262615,
+     "rel": 0.05,
+     "good": true,
+     "included": false,
+     "t": 1794771989.3987582,
+     "when": "2026-11-15 20:46",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 228.50382340043907,
+     "rel": 0.05,
+     "good": true,
+     "included": false,
+     "t": 1794772011.0204968,
+     "when": "2026-11-15 20:46",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 474.53108240182365,
+     "rel": 0.05,
+     "good": true,
+     "included": true,
+     "t": 1794772108.566568,
+     "when": "2026-11-15 20:48",
+     "detail": "exponential, R2 0.962, 1.5 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 575.9103929568522,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794772115.1688645,
+     "when": "2026-11-15 20:48",
+     "detail": "noisy, R2 0.938, 1.3 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 547.2659514196774,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794772119.5524337,
+     "when": "2026-11-15 20:48",
+     "detail": "noisy, R2 0.935, 1.2 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 1000.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 52.30079917786282,
+     "rel": 0.13712647822012675,
+     "good": true,
+     "included": true,
+     "t": 1794774781.1404014,
+     "when": "2026-11-15 21:33",
+     "detail": "3.82 V per unit, backlash 7.6/10.7 units, end done",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 60.01176132437036,
+     "rel": 0.06090558819089473,
+     "good": true,
+     "included": true,
+     "t": 1794779767.2214217,
+     "when": "2026-11-15 22:56",
+     "detail": "3.33 V per unit, backlash 7.8/8.9 units, end done",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 464.9375756199345,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779830.2698061,
+     "when": "2026-11-15 22:57",
+     "detail": "not exponential, R2 0.748, 1.6 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 108.29513880295389,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779834.4107132,
+     "when": "2026-11-15 22:57",
+     "detail": "not exponential, R2 0.813, 2.0 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 266.8497469583388,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779850.3176565,
+     "when": "2026-11-15 22:57",
+     "detail": "not exponential, R2 0.701, 1.2 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 112.89187024600793,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779857.166618,
+     "when": "2026-11-15 22:57",
+     "detail": "not exponential, R2 0.760, 1.0 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 16.653045408709733,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794779883.58367,
+     "when": "2026-11-15 22:58",
+     "detail": "not exponential, R2 0.385, 1.9 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 204.55634521504538,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794780053.0083234,
+     "when": "2026-11-15 23:00",
+     "detail": "not exponential, R2 0.698, 1.7 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 86.86838998560216,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1794780065.551157,
+     "when": "2026-11-15 23:01",
+     "detail": "not exponential, R2 0.643, 1.9 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 87.26391868469476,
+     "rel": 0.05,
+     "good": true,
+     "included": true,
+     "t": 1794780079.6127741,
+     "when": "2026-11-15 23:01",
+     "detail": "exponential, R2 0.951, 1.8 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 91.64056699902626,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794780103.9315026,
+     "when": "2026-11-15 23:01",
+     "detail": "not exponential, R2 0.748, 1.9 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 62.761031424121214,
+     "rel": 0.0631867771438251,
+     "good": true,
+     "included": false,
+     "t": 1794780227.2673743,
+     "when": "2026-11-15 23:03",
+     "detail": "3.19 V per unit, backlash 7.8/8.9 units, end done",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 54.819350117458775,
+     "rel": 0.07999848092917408,
+     "good": true,
+     "included": false,
+     "t": 1794780407.811109,
+     "when": "2026-11-15 23:06",
+     "detail": "3.65 V per unit, backlash 8.3/8.3 units, end done",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 30.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 1019.0163252183868,
+     "rel": 0.2,
+     "good": false,
+     "included": false,
+     "t": 1794995712.1828866,
+     "when": "2026-11-18 10:55",
+     "detail": "noisy, R2 0.909, 1.6 decades",
+     "conditions": {
+      "setpoint_pA": 500.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 652.4338453827957,
+     "rel": 0.05,
+     "good": true,
+     "included": false,
+     "t": 1794995727.0194862,
+     "when": "2026-11-18 10:55",
+     "detail": "exponential, R2 0.964, 1.5 decades",
+     "conditions": {
+      "setpoint_pA": 500.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 655.257519359479,
+     "rel": 0.05464416694574722,
+     "good": true,
+     "included": false,
+     "t": 1794995753.094266,
+     "when": "2026-11-18 10:55",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 500.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "step",
+     "value": 79.70851125086372,
+     "rel": 0.02575776074213448,
+     "good": true,
+     "included": false,
+     "t": 1794996132.3409054,
+     "when": "2026-11-18 11:02",
+     "detail": "forward 2.51 V per unit, reverse 2.95 V, backlash 6.9/5.9 units, drift subtracted, end done",
+     "conditions": {
+      "setpoint_pA": 500.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 718.9718419212197,
+     "rel": 0.05179750170631441,
+     "good": true,
+     "included": true,
+     "t": 1795001032.2793405,
+     "when": "2026-11-18 12:23",
+     "detail": "exponential, R2 0.971, 1.9 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "decay",
+     "value": 606.4449377474059,
+     "rel": 0.2,
+     "good": false,
+     "included": true,
+     "t": 1795001040.4156504,
+     "when": "2026-11-18 12:24",
+     "detail": "noisy, R2 0.939, 1.8 decades",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    },
+    {
+     "kind": "setpoint",
+     "value": 547.4373116387953,
+     "rel": 0.06399543925810078,
+     "good": true,
+     "included": true,
+     "t": 1795001053.5491621,
+     "when": "2026-11-18 12:24",
+     "detail": "factor 10.0, 8 cycles",
+     "conditions": {
+      "setpoint_pA": 1000.0,
+      "bias_V": 0.1,
+      "detect_frac": 0.5,
+      "trip_factor": 100.0
+     }
+    }
+   ],
+   "tune_ratio": 2.0,
+   "iv_drift_ff": 1
+  },
+  "software": {
+   "git_rev": "96dcbfd",
+   "uncommitted_changes": true
+  }
+ }
+}

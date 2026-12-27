@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" width="680" height="430" role="img">
+<title>Slow start</title>
+<desc>Bat+ connects straight to PCB+. Bat− goes to the MOSFET source, the drain goes to PCB−. The gate sits on a 100 kΩ / 100 kΩ divider, with 100 nF from gate to drain and 10 µF from gate to source.</desc>
+<rect width="680" height="430" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round">
+<path d="M84 70H606"/>
+<path d="M300 70V120M300 180V230"/>
+<path d="M180 230H440"/>
+<path d="M180 230V275M180 335V380"/>
+<path d="M260 230V300M260 309V380"/>
+<path d="M380 230V190M380 180V140H606"/>
+<path d="M84 380H480V230M480 255H452"/>
+<path d="M452 205H480V140"/>
+<path d="M440 205V255"/>
+<path d="M452 198V212M452 223V237M452 248V262"/>
+<path d="M366 180H394M366 190H394"/>
+<path d="M246 300H274"/>
+<path d="M246 312Q260 306 274 312"/>
+<path d="M480 230H462"/>
+<rect x="292" y="120" width="16" height="60"/>
+<rect x="172" y="275" width="16" height="60"/>
+<circle cx="80" cy="70" r="4"/>
+<circle cx="610" cy="70" r="4"/>
+<circle cx="610" cy="140" r="4"/>
+<circle cx="80" cy="380" r="4"/>
+</g>
+<g fill="#000">
+<path d="M453 230L463 225V235Z"/>
+<circle cx="300" cy="70" r="3"/>
+<circle cx="260" cy="230" r="3"/>
+<circle cx="300" cy="230" r="3"/>
+<circle cx="380" cy="230" r="3"/>
+<circle cx="480" cy="140" r="3"/>
+<circle cx="180" cy="380" r="3"/>
+<circle cx="260" cy="380" r="3"/>
+<circle cx="480" cy="255" r="3"/>
+</g>
+<g font-family="Segoe UI, Arial, Helvetica, sans-serif" fill="#000">
+<text x="40" y="50" text-anchor="start" font-size="14">Bat+ (6S, ≤25.2 V)</text>
+<text x="640" y="50" text-anchor="end" font-size="14">PCB+</text>
+<text x="640" y="166" text-anchor="end" font-size="14">PCB−</text>
+<text x="40" y="406" text-anchor="start" font-size="14">Bat−</text>
+<text x="316" y="146" text-anchor="start" font-size="12">R1</text>
+<text x="316" y="162" text-anchor="start" font-size="12">100 kΩ</text>
+<text x="164" y="300" text-anchor="end" font-size="12">R2</text>
+<text x="164" y="316" text-anchor="end" font-size="12">100 kΩ</text>
+<text x="400" y="170" text-anchor="start" font-size="12">C1 100 nF</text>
+<text x="400" y="186" text-anchor="start" font-size="12">≥50 V</text>
+<text x="242" y="296" text-anchor="end" font-size="12">+</text>
+<text x="282" y="300" text-anchor="start" font-size="12">C2 10 µF</text>
+<text x="282" y="316" text-anchor="start" font-size="12">electrolytic, ≥25 V</text>
+<text x="500" y="226" text-anchor="start" font-size="14">Q1 IRF520</text>
+<text x="500" y="244" text-anchor="start" font-size="12">N-MOSFET</text>
+<text x="490" y="196" text-anchor="start" font-size="12">D</text>
+<text x="490" y="272" text-anchor="start" font-size="12">S</text>
+<text x="428" y="222" text-anchor="end" font-size="12">G</text>
+</g>
+</svg>
