@@ -19,6 +19,9 @@ Software/data/
 Development/characterisation/electrical/data/
 Development/characterisation/stepper/data/
 
+# Report build output (the finished PDF is at the top level)
+Report/latex/main.pdf
+
 # Altium working files
 History/
 __Previews/

@@ -1,14 +1,14 @@
 # Report
 
-The project report, its figures and the measurements behind them.
+The source of the project report, its figures and the measurements behind them.
 
-**[Read the report (PDF)](latex/main.pdf)**
+**[Read the report (PDF)](../homebuilt_stm_report.pdf)**
 
 ## Contents
 
 | Path | What it is |
 |---|---|
-| `latex/` | LaTeX source (`main.tex`, `refs.bib`) and the finished PDF. |
+| `latex/` | LaTeX source (`main.tex`, `refs.bib`). The finished PDF is `homebuilt_stm_report.pdf` at the top level. |
 | `figures/` | All images used in the report; `photos/` holds the photos (instrument: © Leo Burkart). |
 | `data/` | The measurements shown in the figures, one folder per day and run, as saved by the PC software (without its preview images). |
 
@@ -35,3 +35,5 @@ With [MiKTeX](https://miktex.org) installed, run in `latex/`:
 ```powershell
 texify --pdf main.tex
 ```
+
+Then copy `main.pdf` to the top level as `homebuilt_stm_report.pdf`.
