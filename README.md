@@ -1,6 +1,6 @@
 # Low-Cost STM with Atomic Resolution
 
-By Luzian Trapletti ([luzian@trapletti.org](mailto:luzian@trapletti.org)) and Ruben Leuzinger ([ruleu@gmx.ch](mailto:ruleu@gmx.ch))
+By Luzian Trapletti ([luzian@trapletti.org](mailto:luzian@trapletti.org)) and Ruben Leuzinger ([rl@rubenleuzinger.com](mailto:rl@rubenleuzinger.com))
 
 A home-built scanning tunneling microscope that resolves the atomic lattice of graphite in air, for about 600 CHF.
 Designed and built from scratch as a semester project at ETH Zurich: mechanics, electronics, firmware and software.

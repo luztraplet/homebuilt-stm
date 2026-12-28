@@ -62,7 +62,7 @@
 %------------------------------------------------------------------------------------------------------------
 \setlength{\parindent}{0em}
 \setlength{\parskip}{0.5em}
-\author{\studentname\\[0.5ex]\normalsize \href{mailto:luzian@trapletti.org}{luzian@trapletti.org}, \href{mailto:ruleu@gmx.ch}{ruleu@gmx.ch}\\[1.5ex]\normalsize Supervisors: \supervisors}
+\author{\studentname\\[0.5ex]\normalsize \href{mailto:luzian@trapletti.org}{luzian@trapletti.org}, \href{mailto:rl@rubenleuzinger.com}{rl@rubenleuzinger.com}\\[1.5ex]\normalsize Supervisors: \supervisors}
 \date{\reportdate}
 
 \pagestyle{fancy}
@@ -82,7 +82,7 @@
 \maketitle
 
 \begin{abstract}
-A low-cost scanning tunneling microscope (STM) that works in air and at room temperature was designed and built from scratch, including its mechanics, electronics and software, for a total price of about 600~CHF. For the coarse approach, a stepper motor turns a fine-thread screw, which moves a metal tip towards a conducting sample through a lever. A piezo buzzer, with its electrode cut into four quadrants, provides the fine motion of the tip in all three spatial directions. A bias voltage between tip and sample drives the tunneling current, which is amplified, digitised and used by a feedback loop to control the height of the tip. The instrument is shielded from vibrations, sound and electromagnetic interference. The lateral motion of the tip was calibrated with the known atomic lattice of highly oriented pyrolytic graphite (HOPG). The atomic lattice of HOPG was resolved in three imaging modes, and larger topographic scans show terraces and atomic steps. The noise in the tunneling gap, 2 to 3.5~pm, lies far below the atomic corrugation. The instrument cost only a small fraction of the price of a commercial one. All design files, the firmware and the software are available in the project repository.
+A low-cost scanning tunneling microscope (STM) that works in air and at room temperature was designed and built from scratch, including its mechanics, electronics and software, for about 600~CHF. For the coarse approach, a stepper motor turns a fine-thread screw, which moves a metal tip towards a conducting sample through a lever. A piezo buzzer, with its electrode cut into four quadrants, provides the fine motion of the tip in all three spatial directions. A bias voltage between tip and sample drives the tunneling current, which is amplified, digitised and used by a feedback loop to control the height of the tip. The instrument is shielded from vibrations, sound and electromagnetic interference. The lateral motion of the tip was calibrated with the known atomic lattice of highly oriented pyrolytic graphite (HOPG). The atomic lattice of HOPG was resolved in three imaging modes, and larger topographic scans show terraces and atomic steps. The noise in the tunneling gap, 2 to 3.5~pm, lies far below the atomic corrugation. The instrument cost only a small fraction of the price of a commercial one. All design files, the firmware and the software are available in the project repository.
 \end{abstract}
 
 \newpage
@@ -650,7 +650,7 @@ In tunneling, the current noise of 2 to 4~\% corresponds to 2 to 3.5~pm in the g
 \subsection{Summary}
 \label{sec:conclusions:summary}
 
-This instrument, built for around 600~CHF, well within its budget of 1000~CHF, resolved the atomic lattice of HOPG in air at room temperature, in all three imaging modes. It meets the requirements set at the start: the gap stays constant to a few picometres, the tip is positioned to a fraction of the lattice constant of 0.246~nm, the current is measured to picoamperes and, once its settings were tuned, the coarse approach brings the tip into tunneling reliably, if slowly, in about an hour. Its atomic images of graphite clearly show the lattice. The large-scale scans show little beyond terraces and steps, because the HOPG surface is very flat; how well the instrument images rougher surfaces will only show once gold can be imaged. Commercial instruments remain ahead: many work in ultra-high vacuum, and they have much stiffer scan heads and much heavier vibration isolation.
+This instrument, built for about 600~CHF (not counting parts we already had or were given), well within its budget of 1000~CHF, resolved the atomic lattice of HOPG in air at room temperature, in all three imaging modes. It meets the requirements set at the start: the gap stays constant to a few picometres, the tip is positioned to a fraction of the lattice constant of 0.246~nm, the current is measured to picoamperes and, once its settings were tuned, the coarse approach brings the tip into tunneling reliably, if slowly, in about an hour. Its atomic images of graphite clearly show the lattice. The large-scale scans show little beyond terraces and steps, because the HOPG surface is very flat; how well the instrument images rougher surfaces will only show once gold can be imaged. Commercial instruments remain ahead: many work in ultra-high vacuum, and they have much stiffer scan heads and much heavier vibration isolation.
 
 \subsection{Possible Improvements}
 \label{sec:conclusions:outlook}
@@ -696,7 +696,7 @@ We thank Prof.~Dr.~Andreas Vaterlaus for providing the platinum-iridium wire and
 \subsection{Use of AI Tools}
 \label{sec:acknowledgments:use-of-ai-tools}
 
-During this project, the authors used an AI assistant, Claude by Anthropic, to help with understanding concepts in the design, writing the software, drafting this report and creating figures. The authors reviewed all the content created with AI and take full responsibility for the project and this report.
+During this project, the authors used the AI assistants Claude (Anthropic) and Gemini (Google) to help with understanding concepts in the design, writing the software, drafting this report and creating figures. The authors reviewed all the content created with AI and take full responsibility for the project and this report.
 
 %------------------------------------------------------------------------------------------------------------
 %YOUR REPORT ENDS HERE, THEN THE BIBLIOGRAPHY IS CREATED AND DOCUMENT ENDED
